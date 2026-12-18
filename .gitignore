@@ -1,0 +1,6 @@
+# Working notes stay on this computer; they are not part of the site.
+HANDOFF.md
+assets/photos/README.txt
+*.pdf
+Thumbs.db
+.DS_Store

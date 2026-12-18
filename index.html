@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabbi Shabsi Alpern</title>
+<meta name="claude:search" content="An immersive 3D biography of Rabbi Shabsi Alpern, from his birth in Dokshitz in 1936 to sixty-five years of shlichus in Brazil. Visitors take a guided tour or click objects in a sunlit São Paulo study (photo albums, an iMac video library, a route map, press clippings, a model of Beit Chabad Central) to open chapters of his life. It works like an interactive personal website or a virtual museum room.">
+<meta name="description" content="An interactive study telling the life of Rabbi Shabsi Alpern: Dokshitz, Brooklyn, Rio de Janeiro, São Paulo, and Beit Chabad do Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="#">Rabbi Shabsi Alpern</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#tour" data-r="tour">Tour</a>
+    <a href="#about" data-r="about">About</a>
+    <a href="#albums" data-r="albums">Albums</a>
+    <a href="#writings" data-r="writings">Writings</a>
+    <a href="#archive" data-r="archive">Archive</a>
+    <a href="#timeline" data-r="timeline">Timeline</a>
+    <a href="#videos" data-r="videos">Videos</a>
+  </nav>
+</header>
+
+<div id="tag" class="tag" hidden></div>
+
+<aside id="panel" class="panel" aria-live="polite" hidden>
+  <button class="close" type="button">Back to the desk <kbd>Esc</kbd></button>
+  <div class="panel-body"></div>
+</aside>
+
+<div id="book" class="book-wrap" hidden>
+  <div class="book">
+    <div class="book-top">
+      <div class="book-tabs" role="tablist" aria-label="Albums">
+        <button type="button" role="tab" data-a="albums">His story</button>
+        <button type="button" role="tab" data-a="family">The family</button>
+        <button type="button" role="tab" data-a="album-2">Beit Chabad Central</button>
+      </div>
+      <button class="close" type="button">Back to the desk <kbd>Esc</kbd></button>
+    </div>
+    <div class="spread">
+      <div class="page pl"></div>
+      <div class="page pr"></div>
+    </div>
+    <div class="book-nav">
+      <button type="button" class="prev">← Previous</button>
+      <span class="count"></span>
+      <button type="button" class="next">Next →</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <p class="hint"><span class="h-mouse">Drag to look around · scroll to zoom · click anything</span><span class="h-touch">Swipe to look around · pinch to zoom · tap anything</span> · <kbd>Esc</kbd> back</p>
+  <div class="foot-links"><a href="#read">Reading version</a><a href="#sources">Sources</a></div>
+</footer>
+
+<section id="loader" class="loader">
+  <div class="load-inner">
+    <p class="load-he" lang="he" dir="rtl">הרב שבתי אלפרן</p>
+    <h1>Rabbi Shabsi Alpern</h1>
+    <p class="load-line">Born in Dokshitz, 1936 · In Brazil since 1961</p>
+    <div class="load-bar" role="progressbar" aria-label="Loading the study" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    <p class="load-label">Opening the study…</p>
+    <div class="load-actions" hidden>
+      <button type="button" id="go-tour" class="btn primary">Take the tour</button>
+      <button type="button" id="go-explore" class="btn">Explore the study</button>
+    </div>
+    <a class="load-read" href="#read">Read his story as a page instead</a>
+  </div>
+</section>
+
+<article id="read" class="read" hidden></article>
+
+<noscript><p class="noscript">This biography needs JavaScript to open the study.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
