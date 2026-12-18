@@ -18,9 +18,11 @@ const bk = { id: 'albums', i: -1 };
 const TITLES = {
   barmitzvah: 'the Bar Mitzvah letter', chana: 'the letters from Rebbetzin Chana', dollars: 'the hundred dollars', stamps: 'the airmail stamps', 'files-l': 'the files', 'files-r': 'the files',
   about: 'about Rabbi Alpern', albums: 'his story album', family: 'the family album', 'album-2': 'the Beit Chabad Central album',
-  videos: 'the video library', wedding: 'the Sheva Brachos photograph', yael: 'the photograph of Mrs. Yael Alpern', rebbe: 'encounters with the Rebbe', 'rebbe-photos': 'the photographs with the Rebbe', timeline: 'the timeline',
+  videos: 'the video library', wedding: 'the Sheva Brachos photograph', yael: 'the photograph of Mrs. Yael Alpern', rebbe: 'encounters with the Rebbe', 'rebbe-photos': 'the photographs with the Rebbe', timeline: 'the timeline', luach: 'the pocket luach',
   map: 'the route map', writings: 'his writings', archive: 'press and honours', letters: 'letters from Rio', blessings: 'the mashke and the cup',
   building: 'the model of Beit Chabad Central', tanyas: 'the 100 Tanyas', antarctica: 'Antarctica and Suriname', felicidade: 'Projeto Felicidade and Lev',
+  esther: 'the portrait of Rebbetzin Esther', together: 'the photograph by the door', award: 'the award of the Americas', 'bush-signed': 'the photograph with President Bush', 'oval-office': 'the Oval Office photograph', 'card-40': 'the card for forty years',
+  'wall-letter-1': 'the letter for the new Chabad House', 'wall-letter-6': 'the letter for the multiple inauguration', 'decree-2': 'the decree naming Rua Chabad',
 };
 
 // ---------- small renderers ----------
@@ -28,7 +30,7 @@ const TITLES = {
 function fig(id, todo) {
   const p = id ? C.photos[id] : null;
   const img = p && p.src ? `<img src="assets/photos/${esc(p.src)}" alt="${esc(plain(p.en))}" loading="lazy" data-photo="${esc(id)}" title="View full screen">` : '';
-  const mount = `<div class="mount${img ? '' : ' empty'}">${img || `<span>${esc(todo || 'Photograph to come')}</span>`}</div>`;
+  const mount = `<div class="mount${img ? '' : ' empty'}${p?.tall ? ' tall' : ''}">${img || `<span>${esc(todo || 'Photograph to come')}</span>`}</div>`;
   if (!p) return `<figure class="ph">${mount}</figure>`;
   const src = p.url ? `<span class="src">Source: ${ext(p.url, p.source)}</span>` : `<span class="src">${esc(p.source)}</span>`;
   return `<figure class="ph">${mount}<figcaption><span class="en">${fmt(p.en)}</span><span class="pt" lang="pt">${fmt(p.pt)}</span>${src}</figcaption></figure>`;
@@ -41,6 +43,20 @@ function quoteHTML(q) {
   return `<div class="quote">${orig ? `<p class="qo"${lang}>${esc(orig)}</p><p class="qe">“${esc(q.en)}”</p>` : `<p class="qo">“${esc(q.en)}”</p>`}</div>`;
 }
 
+// a film plays on the iMac from its own file in assets/video when we have one, otherwise from YouTube
+const canPlay = v => !!(v.file || v.yt) && v.embed !== false;
+function playOnScreen(i) {
+  const v = C.videos[i];
+  if (!canPlay(v)) return;
+  if (location.hash !== '#videos') { pendingPlay = i; location.hash = 'videos'; return; }
+  // on a phone the sheet steps down so the screen can be seen
+  if (narrow()) { document.body.classList.add('film'); const [s, f] = frame(); study?.reframe(s, f); }
+  study?.play(v.file ? { file: v.file, vtt: v.vtt, lang: v.lang } : v.yt, plain(v.title));
+  $$('.vid', panel).forEach(x => x.classList.toggle('playing', +x.dataset.i === i));
+  const st = $('.vid-stop', panel); if (st) st.hidden = false;
+}
+let pendingPlay = -1;
+
 const R = {
   about: () => `<p class="meta">His study</p><h2>${esc(C.site.name)}</h2><p class="he" lang="he" dir="rtl">${esc(C.site.hebrew)}</p>${C.photos.office?.src ? fig('office') : ''}
     <p class="lede">${fmt(C.site.lede)}</p>
@@ -48,8 +64,9 @@ const R = {
     ${C.about.body.map(p => `<p>${fmt(p)}</p>`).join('')}
     <p><a class="btn primary" href="#tour">Take the tour of his life</a></p>`,
 
-  videos: () => `<p class="meta">On the iMac</p><h2>Videos</h2><p>Films and talks in which Rabbi Alpern tells his story. Each is summarised here in our own words.</p>
-    ${C.videos.map((v, i) => `<div class="vid"><div class="thumb"></div><div><h4>${fmt(v.title)}</h4><p>${fmt(v.text)}</p><p class="k">${esc(v.by)}${v.len ? ' · ' + esc(v.len) : ''}</p><button type="button" class="btn small" data-view="video:${i}">${v.file ? 'Watch here' : 'Read the summary'}</button></div></div>`).join('')}`,
+  videos: () => `<p class="meta">On the iMac</p><h2>Videos</h2><p>Films and talks in which Rabbi Alpern tells his story. Most play right on the screen of his iMac; each is also summarised here in our own words.</p>
+    ${C.videos.map((v, i) => `<div class="vid" data-i="${i}"><div class="thumb"></div><div><h4>${fmt(v.title)}</h4><p>${fmt(v.text)}</p><p class="k">${esc(v.by)}${v.len ? ' · ' + esc(v.len) : ''}</p>${v.ytNote && canPlay(v) ? `<p class="k">${fmt(v.ytNote)}</p>` : ''}${v.yt && !canPlay(v) ? `<p class="k">Its owner lets it play only on YouTube itself, so it cannot play here.</p>` : ''}
+      <p class="vid-act">${canPlay(v) ? `<button type="button" class="btn small primary" data-play="${i}">▶ Play on the iMac</button>` : ''}${v.summary ? ` <button type="button" class="btn small" data-view="video:${i}">Read the summary</button>` : ''}</p></div></div>`).join('')}`,
 
   rebbe: () => `<p class="meta">On the wall</p><h2>Encounters with the Rebbe</h2>${C.photos.rebbe.src ? fig('rebbe') : ''}
     <p><a class="btn primary" href="#rebbe-photos">${RP.photos.length} photographs with the Rebbe, 5749–5752 →</a></p>
@@ -67,15 +84,19 @@ const R = {
     <p class="src">Photographs from the archive of JEM (Jewish Educational Media), with its records of names, dates, places and photographers. JEM's marks are kept on every image.</p>`;
   },
 
-  timeline: () => `<p class="meta">The luach</p><h2>Timeline</h2><p>Ninety years, in Hebrew and civil dates.</p>
+  timeline: () => `<p class="meta">His life</p><h2>Timeline</h2><p>Ninety years, in Hebrew and civil dates.</p>
     <ul class="list tl">${C.timeline.map(([h, g, t]) => `<li><b>${esc(g)}<span class="h">${esc(h)}</span></b><span>${fmt(t)}</span></li>`).join('')}</ul>`,
 
-  map: () => `<p class="meta">The map on the wall</p><h2>From Dokshitz to São Paulo</h2><p>Choose a place to mark it on the map.</p>
-    <ul class="list stops">${C.stops.map(s => `<li data-s="${esc(s.id)}"><button type="button"><b>${esc(s.years)}</b><span><strong>${esc(s.name)}</strong><br>${fmt(s.text)}</span></button></li>`).join('')}</ul>`,
+  map: () => `<p class="meta">The map on the wall</p><h2>From Dokshitz to São Paulo</h2><p>The places are numbered in the order he came to them. Choose one to light it on the map, with its story beside it.</p>
+    <ul class="list stops">${C.stops.map((s, i) => `<li data-s="${esc(s.id)}"><button type="button"><b>${i + 1} · ${esc(s.years)}</b><span><strong>${esc(s.name)}</strong><br>${fmt(s.text)}</span></button></li>`).join('')}</ul>`,
 
-  writings: () => `<p class="meta">The bookcase</p><h2>Writings</h2><p>Rabbi Alpern's essays in Portuguese, and the periodicals Beit Chabad has published since 1973.</p>
+  writings: () => `<p class="meta">The bookcase</p><h2>Writings</h2><p>Rabbi Alpern's essays in Portuguese, and the periodicals Beit Chabad has published since 1973. Click any title on the shelves, or choose one here.</p>
+    <p class="shelf-pick">${Object.keys(C.shelfItems).map(k => `<a href="#${k}">${esc(C.shelfItems[k].title.replace(/\*/g, ''))}</a>`).join('')}</p>
     ${C.publications.map(p => `<div class="card"><span class="k">${esc(p.kind)}</span><h4>${fmt(p.title)}</h4><p class="pt" lang="pt">“${esc(p.pt)}”</p><p>${fmt(p.en)}</p><button type="button" class="btn small" data-view="pub:${C.publications.indexOf(p)}">Read here</button></div>`).join('')}
-    <h3>Periodicals</h3><ul class="list">${C.periodicals.map(([a, b, c]) => `<li><b>${esc(b)}</b><span><strong>${esc(a)}</strong>. ${fmt(c)}</span></li>`).join('')}</ul>`,
+    <h3>Periodicals</h3><ul class="list">${C.periodicals.map(([a, b, c]) => `<li><b>${esc(b)}</b><span><strong>${esc(a)}</strong>. ${fmt(c)}</span></li>`).join('')}</ul>
+    <h3>On the shelves</h3><p class="src">The bookcase is a reconstruction: it holds Beit Chabad's books and the magazines a shliach's office receives, not a record of his own shelves.</p>
+    <ul class="list">${C.shelf.books.map(([a, b, c]) => `<li><b>${esc(b || 'Seforim')}</b><span><strong>${fmt(a)}</strong>. ${fmt(c)}</span></li>`).join('')}</ul>
+    <h3>Magazines</h3><ul class="list">${C.shelf.magazines.map(([a, b, c]) => `<li><b>${esc(b)}</b><span><strong>${esc(a)}</strong>. ${fmt(c)}</span></li>`).join('')}</ul>`,
 
   archive: () => `<p class="meta">The archive tray</p><h2>Press and honours</h2>
     <h3>Honours</h3><ul class="list">${C.honors.map(h => `<li><b>${esc(h.year || 'ALESP')}</b><span><strong>${fmt(h.title)}</strong>, ${esc(h.by)}<br><span class="src">${fmt(h.note)}</span></span></li>`).join('')}</ul>
@@ -109,7 +130,21 @@ function rpFilter(k) {
 
 function photoHTML(key) {
   const p = C.photos[key];
-  return `<p class="meta">On the wall</p><h2>${fmt(plain(p.en).replace(/\.$/, ''))}</h2>${fig(key)}<p><button type="button" class="btn small" data-photo="${esc(key)}">View full screen</button> <a class="look" href="#albums">Open the albums →</a></p>`;
+  return `<p class="meta">On the wall</p><h2>${fmt(p.title || plain(p.en).replace(/\.$/, ''))}</h2>${fig(key)}<p><button type="button" class="btn small" data-photo="${esc(key)}">View full screen</button> <a class="look" href="#albums">Open the albums →</a></p>`;
+}
+
+// the Oval Office story, opened from either photograph
+function presidentHTML(photo) {
+  const s = C.stories.president, other = photo === 'bush-signed' ? ['oval-office', 'The delegation in the Oval Office'] : ['bush-signed', 'The signed photograph of the two of them'];
+  return `<p class="meta">${esc(s.meta)}</p><h2>${fmt(s.title)}</h2>${fig(photo)}${s.body.map(p => `<p>${fmt(p)}</p>`).join('')}
+    <p class="src">Source: ${s.links.map(l => esc(l.label)).join(' · ')}</p><p><a class="look" href="#${other[0]}">${esc(other[1])} →</a></p>`;
+}
+// a framed letter or decree on the wall by the door
+function docHTML(id) {
+  const d = C.docs[id];
+  return `<p class="meta">${esc(d.meta)}</p><h2>${fmt(d.title)}</h2>${fig(d.photo)}${d.body.map(p => `<p>${fmt(p)}</p>`).join('')}
+    <p><button type="button" class="btn small" data-photo="${esc(d.photo)}">View full screen</button></p>
+    <p class="src">Identified from photographs of the office wall. Where a line cannot be read, we say so instead of guessing.</p>${d.see ? `<p><a class="look" href="#${esc(d.see[0])}">${esc(d.see[1])} →</a></p>` : ''}`;
 }
 
 function filesHTML(id) {
@@ -119,13 +154,26 @@ function filesHTML(id) {
 const OBJ = {
   about: { render: R.about }, videos: { render: R.videos }, rebbe: { render: R.rebbe }, timeline: { render: R.timeline },
   map: { render: R.map, after: () => study?.setMapStops(C.stops.map(s => s.id)) }, writings: { render: R.writings }, archive: { render: R.archive },
-  wedding: { render: () => story('wedding') }, letters: { render: () => story('letters') }, blessings: { render: () => story('blessings') },
+  wedding: { render: () => story('wedding') }, esther: { render: () => story('esther') }, award: { render: () => story('award') }, luach: { render: () => story('pocket') },
+  'bush-signed': { render: () => presidentHTML('bush-signed') }, 'oval-office': { render: () => presidentHTML('oval-office') }, 'card-40': { render: () => story('card40') }, letters: { render: () => story('letters') }, blessings: { render: () => story('blessings') },
   building: { render: () => story('building') }, tanyas: { render: () => story('tanyas') }, antarctica: { render: () => story('antarctica') },
-  felicidade: { render: () => story('felicidade') }, yael: { render: () => story('yael') },
+  felicidade: { render: () => story('felicidade') }, yael: { render: () => story('yael') }, together: { render: () => story('together') },
   barmitzvah: { render: () => story('barmitzvah') }, chana: { render: () => story('chana') }, dollars: { render: () => story('dollars') }, stamps: { render: () => story('stamps') },
   cabinet: { render: R.archive }, 'rebbe-photos': { render: R.rebbePhotos, view: 'rebbe' }, 'files-l': { render: () => filesHTML('files-l') }, 'files-r': { render: () => filesHTML('files-r') },
   albums: { book: true }, family: { book: true }, 'album-2': { book: true },
 };
+for (const id in C.docs) OBJ[id] = { render: () => docHTML(id) };
+// a title taken down from the bookcase: its own page, a way to read it if the site has it, and the rest of the shelf
+function shelfHTML(id) {
+  const s = C.shelfItems[id], others = Object.keys(C.shelfItems).filter(k => k !== id);
+  return `<p class="meta">The bookcase · ${esc(s.meta)}</p><h2>${fmt(s.title)}</h2>${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : ''}
+    ${s.body.map(p => `<p>${fmt(p)}</p>`).join('')}
+    ${s.pub != null ? `<p><button type="button" class="btn small" data-view="pub:${s.pub}">Read here</button></p>` : ''}
+    ${s.see ? `<p><a class="look" href="#${esc(s.see[0])}">${esc(s.see[1])} →</a></p>` : ''}
+    <h3>More on the shelves</h3><p class="shelf-pick">${others.map(k => `<a href="#${k}">${esc(C.shelfItems[k].title.replace(/\*/g, ''))}</a>`).join('')}</p>
+    <p><a class="look" href="#writings">The whole bookcase →</a></p>`;
+}
+for (const id in C.shelfItems) { OBJ[id] = { render: () => shelfHTML(id) }; TITLES[id] = C.shelfItems[id].title.replace(/\*/g, ''); }
 
 function chapterHTML(i) {
   const ch = C.chapters[i], n = C.chapters.length;
@@ -142,7 +190,7 @@ function chapterHTML(i) {
 // ---------- panel and camera framing ----------
 
 function frame() {
-  if (narrow()) return ['bottom', 0.56];
+  if (narrow()) return ['bottom', document.body.classList.contains('film') ? 0.36 : 0.56];
   return ['right', (Math.min(480, innerWidth * 0.42) + 32) / innerWidth];
 }
 
@@ -150,6 +198,7 @@ function setOpen(on) { document.body.classList.toggle('panel-open', on); }
 
 function openPanel(html) {
   closeBook(true);
+  document.body.classList.remove('film');
   const backLabel = chapter < 0 && lastChapter >= 0 ? 'Back to the tour' : 'Back to the desk';
   $('.close', panel).innerHTML = `${backLabel} <kbd>Esc</kbd>`;
   pbody.innerHTML = html;
@@ -158,6 +207,7 @@ function openPanel(html) {
   setOpen(true);
 }
 function closePanel() {
+  document.body.classList.remove('film');
   panel.classList.remove('open');
   setTimeout(() => { if (!panel.classList.contains('open')) panel.hidden = true; }, 600);
 }
@@ -232,6 +282,7 @@ function showObject(id) {
   study?.focus(OBJ[id].view || id, side, frac);
   openPanel(OBJ[id].render());
   OBJ[id].after?.();
+  if (id === 'videos' && pendingPlay >= 0) { const i = pendingPlay; pendingPlay = -1; setTimeout(() => playOnScreen(i), 60); }
 }
 
 function showSources() {
@@ -342,13 +393,14 @@ function enter(tour) {
   if (entered) return;
   entered = true;
   loader.classList.add('gone');
+  nav3d.hidden = false;
   if (tour && location.hash !== '#tour') location.hash = 'tour';
   else route();
 }
 
 function photoLabels() {
   const out = {};
-  for (const [k, p] of Object.entries(C.photos)) { if (!p.src) continue; let t = plain(p.en).replace(/\s*\(.*?\)/g, '').split(/[.;:]/)[0]; if (t.length > 58) t = t.slice(0, 56).replace(/\s+\S*$/, '') + '…'; out['photo-' + k] = 'Photograph · ' + t; }
+  for (const [k, p] of Object.entries(C.photos)) { if (!p.src) continue; let t = p.title || plain(p.en).replace(/\s*\(.*?\)/g, '').split(/[.;:]/)[0]; if (t.length > 58) t = t.slice(0, 56).replace(/\s+\S*$/, '') + '…'; out['photo-' + k] = 'Photograph · ' + t; }
   return out;
 }
 
@@ -360,10 +412,10 @@ function openViewer(kind, i) {
   let html = '';
   if (kind === 'video') {
     const v = C.videos[i];
-    const media = v.file ? `<video controls playsinline preload="metadata" src="assets/video/${esc(v.file)}"${v.still && C.photos[v.still]?.src ? ` poster="assets/photos/${esc(C.photos[v.still].src)}"` : ''}></video>` : '';
+    const media = v.file ? `<video controls playsinline preload="metadata" src="assets/video/${esc(v.file)}"${v.still && C.photos[v.still]?.src ? ` poster="assets/photos/${esc(C.photos[v.still].src)}"` : ''}>${v.vtt ? `<track kind="captions" src="assets/video/${esc(v.vtt)}" srclang="${esc(v.lang || 'en')}" label="Captions">` : ''}</video>` : '';
     html = `<p class="meta">${v.file ? 'Film' : 'Film summary'} · ${esc(v.by)}${v.len ? ' · ' + esc(v.len) : ''}</p><h2>${fmt(v.title)}</h2>${media}
       ${(v.summary || [v.text]).map(p => `<p>${fmt(p)}</p>`).join('')}
-      ${v.file ? '' : `<p class="src">What the film tells, in our own words. Film: ${esc(v.by)}.</p>`}`;
+      ${v.file ? '' : `<p class="src">What the film tells, in our own words. Film: ${esc(v.by)}.</p>`}${canPlay(v) ? `<p><button type="button" class="btn small primary" data-play="${i}">▶ Play on the iMac</button></p>` : ''}`;
   } else if (kind === 'pub') {
     const p = C.publications[i];
     html = `<p class="meta">${esc(p.kind)}</p><h2>${fmt(p.title)}</h2><p class="pt" lang="pt">“${esc(p.pt)}”</p>${(p.body || [p.en]).map(x => `<p>${fmt(x)}</p>`).join('')}<p class="src">By Rabbi Shabsi Alpern · Beit Chabad do Brasil</p>`;
@@ -467,6 +519,8 @@ function closeViewer() {
 }
 viewer.addEventListener('click', e => { if (e.target === viewer || e.target.closest('.v-close')) closeViewer(); });
 document.addEventListener('click', e => {
+  const p = e.target.closest('[data-play]');
+  if (p) { if (!viewer.hidden) closeViewer(); playOnScreen(+p.dataset.play); return; }
   const b = e.target.closest('[data-view]');
   if (!b) return;
   const [kind, i] = b.dataset.view.split(':');
@@ -497,13 +551,35 @@ async function boot() {
     });
   } catch (e) { console.error(e); return failLoad('The 3D study could not start on this device.'); }
   study.onHover(onHover);
-  study.onPick(id => { if (id) location.hash = id; else if (location.hash.length > 1 && location.hash !== '#read') back(); });
-  study.onToggle(() => { if (location.hash.length > 1) { history.replaceState(null, '', location.pathname + location.search); chapter = -1; closePanel(); closeBook(true); setOpen(false); } });
+  study.onPick(id => {
+    if (id) { location.hash = id; return true; }
+    if (location.hash.length > 1 && location.hash !== '#read') { back(); return true; }
+    return false;
+  });
+  study.onToggle(() => { if (location.hash.length > 1) { history.replaceState(null, '', location.pathname + location.search); chapter = -1; lastChapter = -1; closePanel(); closeBook(true); setOpen(false); } });
+  study.onNav(updNav);
   study.start();
   setLoad(1, 'The study is ready.');
   $('.load-actions').hidden = false;
   $('#go-tour').focus({ preventScroll: true });
 }
+
+// ---------- moving around: places and the way back ----------
+const PLACE_NAMES = { overview: 'Overview', desk: 'Desk', chair: 'His chair', letters: 'Letters', windows: 'Windows', sofa: 'Sofa', front: 'Front wall' };
+const nav3d = document.createElement('nav');
+nav3d.className = 'nav3d'; nav3d.setAttribute('aria-label', 'Move around the study'); nav3d.hidden = true;
+nav3d.innerHTML = `<button type="button" class="n-back" disabled aria-label="Back">← Back</button><div class="n-places">${Object.entries(PLACE_NAMES).map(([k, t]) => `<button type="button" data-place="${k}">${esc(t)}</button>`).join('')}</div>`;
+document.body.append(nav3d);
+function updNav(st) {
+  nav3d.hidden = !entered;
+  $('.n-back', nav3d).disabled = !st.canBack;
+  $$('[data-place]', nav3d).forEach(b => b.setAttribute('aria-current', String(b.dataset.place === st.place && st.kind !== 'obj')));
+}
+nav3d.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !study) return;
+  if (location.hash.length > 1 && location.hash !== '#read') { history.replaceState(null, '', location.pathname + location.search); chapter = -1; lastChapter = -1; closePanel(); closeBook(true); setOpen(false); }
+  if (b.classList.contains('n-back')) study.back(); else study.go(b.dataset.place);
+});
 
 // ---------- events ----------
 
@@ -553,7 +629,7 @@ read.addEventListener('click', e => {
 
 addEventListener('keydown', e => {
   if (e.target.closest?.('input, textarea')) return;
-  if (e.key === 'Escape') { if (!lightbox.hidden) return closePhoto(); if (!viewer.hidden) return closeViewer(); if (location.hash && location.hash !== '#') back(); else study?.reset(); return; }
+  if (e.key === 'Escape') { if (!lightbox.hidden) return closePhoto(); if (!viewer.hidden) return closeViewer(); if (location.hash && location.hash !== '#') back(); else study?.back(); return; }
   if (!lightbox.hidden) { if (e.key === 'ArrowRight') stepGal(1); else if (e.key === 'ArrowLeft') stepGal(-1); return; }
   if (!entered || document.body.classList.contains('reading')) return;
   if (!book.hidden) {
@@ -573,3 +649,21 @@ addEventListener('resize', () => {
 });
 
 boot();
+
+// ---------- the info menu, top right ----------
+{
+  const btn = $('.info-btn'), menu = $('#info-menu');
+  const setMenu = on => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', e => { e.stopPropagation(); setMenu(menu.hidden); if (!menu.hidden) menu.querySelector('a')?.focus({ preventScroll: true }); });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  // a click anywhere else, or Esc, closes it
+  addEventListener('pointerdown', e => { if (!menu.hidden && !e.target.closest('.info')) setMenu(false); }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { e.stopImmediatePropagation(); setMenu(false); btn.focus(); } }, true);
+}
+
+// The controls hint shows for a few seconds after entering, then leaves the room to the view (it stays in the info menu).
+{
+  const done = () => document.body.classList.add('hint-done');
+  const start = () => { setTimeout(done, 10000); $('#scene').addEventListener('pointerdown', () => setTimeout(done, 1500), { once: true }); };
+  for (const b of ['#go-tour', '#go-explore']) $(b).addEventListener('click', start, { once: true });
+}

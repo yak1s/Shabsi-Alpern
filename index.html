@@ -31,6 +31,20 @@
     <a href="#timeline" data-r="timeline">Timeline</a>
     <a href="#videos" data-r="videos">Videos</a>
   </nav>
+  <div class="info">
+    <button type="button" class="info-btn" aria-expanded="false" aria-controls="info-menu" aria-label="More: reading version, sources, help">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="7.6" r="1.25" fill="currentColor"/><path d="M12 10.6v6.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+    <div id="info-menu" class="info-menu" hidden>
+      <a href="#read">Reading version<span>His whole story as one page, to read or print</span></a>
+      <a href="#sources">Sources<span>Where every fact comes from</span></a>
+      <a href="#tour">Take the tour<span>Eighteen chapters, from Dokshitz to today</span></a>
+      <div class="info-help">
+        <p class="h-mouse">Drag to look around · scroll to zoom · click the floor to walk · W A S D to step · Esc to go back</p>
+        <p class="h-touch">Swipe to look around · pinch to zoom · tap the floor to walk</p>
+      </div>
+    </div>
+  </div>
 </header>
 
 <div id="tag" class="tag" hidden></div>
@@ -63,8 +77,7 @@
 </div>
 
 <footer class="foot">
-  <p class="hint"><span class="h-mouse">Drag to look around · scroll to zoom · click anything</span><span class="h-touch">Swipe to look around · pinch to zoom · tap anything</span> · <kbd>Esc</kbd> back</p>
-  <div class="foot-links"><a href="#read">Reading version</a><a href="#sources">Sources</a></div>
+  <p class="hint"><span class="h-mouse">Drag to look around · scroll to zoom · click the floor to walk · W A S D to step</span><span class="h-touch">Swipe to look around · pinch to zoom · tap the floor to walk</span> · <kbd>Esc</kbd> back</p>
 </footer>
 
 <section id="loader" class="loader">

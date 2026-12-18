@@ -19,6 +19,8 @@ Then open http://localhost:8000/. Opening `index.html` directly from disk does n
 The photographs remain the property of their owners and are credited where they appear. They come from:
 - JEM (Jewish Educational Media), with its watermarks intact;
 - the Library of Agudas Chasidei Chabad and *A Chassidisher Derher*;
-- Anash.org, beitchabad.org.br, Projeto Lev, COLlive and pt.chabad.org.
+- Anash.org, beitchabad.org.br, Projeto Lev, COLlive and pt.chabad.org;
+- Rabbi Pessach Kauffman (the group photo of the 17th Congresso de Shluchim do Rebe, São Paulo, March 2025);
+- photographs of his office walls supplied for this site.
 
 The site's Sources page lists every source for the text. The text is written for this site.
