@@ -322,7 +322,7 @@ body.panel-open nav.inside,body.reading nav.inside{display:none}
 #source-reader .reader-space{flex:1;min-height:0}
 #source-reader iframe{border:none;width:100%;height:100%;display:block}
 @media(max-width:480px){.objects section:not([hidden]){grid-template-columns:1fr}.objects i{width:48px}.inside :is(a,button){font-size:13px}.inside{bottom:calc(70px + env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){.medals [aria-pressed=true] svg,.cutting{animation:none}}
+@media(prefers-reduced-motion:reduce){.medals [aria-pressed=true] svg,.cutting,.eyewear{animation:none}}
 
 /* The photograph is the same print as the one by the study door. */
 #loader{background:#311c21;background-image:repeating-linear-gradient(0deg,#fcc58604 0 1px,transparent 1px 3px),linear-gradient(118deg,#211820 1%,#49252a 56%,#714432 106%);transition:opacity .76s ease,visibility .76s}

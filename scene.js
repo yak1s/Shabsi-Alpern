@@ -2339,7 +2339,9 @@ export async function createStudy(canvas, opt = {}) {
     put(CY(.003,.003,.27,20),M.brass,lamp,0,.339,x*.067).rotation.z=Math.PI/2;
     put(new THREE.SphereGeometry(.012,16,8),M.brass,lamp,x*.143,.352,.002);
   }
-  const lampLight = new THREE.PointLight('#ffc27a', .1, 3.8, 1.6); lampLight.position.set(0, 0.3, 0); lamp.add(lampLight);
+  // the light the shade and the lit desk send up to the wall and ceiling: a cone that opens upward, so nothing of it
+  // reaches the floor in front of the desk, which the desk and the shade keep dark (a point light shone through the desk)
+  const lampLight = new THREE.SpotLight('#ffc27a', .1, 3.8, 1.52, 0.6, 1.6); lampLight.position.set(0, 0.3, 0); lampLight.target.position.set(0, 1.3, 0); lamp.add(lampLight, lampLight.target);
   const lampSpot = new THREE.SpotLight('#ffc78a', 0, 1.9, 0.95, 0.75, 2);
   lampSpot.castShadow = !soft; lampSpot.shadow.mapSize.set(512, 512); lampSpot.shadow.bias = -0.0008; lampSpot.shadow.normalBias = 0.01;
   lampSpot.shadow.camera.near = 0.04; lampSpot.shadow.camera.far = 2.2;
