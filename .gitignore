@@ -1,6 +1,4 @@
-# Working notes stay on this computer; they are not part of the site.
-HANDOFF.md
-assets/photos/README.txt
-*.pdf
+# Working files stay on this computer; they are not part of the site.
 Thumbs.db
 .DS_Store
+desktop.ini
