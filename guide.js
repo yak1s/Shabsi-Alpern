@@ -130,12 +130,12 @@ export const guide = [
   {
     "title": "Making time for each student",
     "era": "The model on the credenza",
-    "date": "5734–5739 · 1973–1979",
+    "date": "Chanukah 5734 · 1973",
     "object": "building",
     "photo": "facade",
     "action": "Compare the model with the building",
     "body": [
-      "On November 27, 1973, Rabbi and Rebbetzin Alpern acquired a house in São Paulo for Beit Chabad do Brasil. Esther began publishing *Chabad News*, which she would edit for nearly thirty years.",
+      "On the first night of Chanukah, December 19, 1973, Rabbi and Rebbetzin Alpern opened Beit Chabad do Brasil in a rented house in São Paulo. Esther began publishing *Chabad News*, which she would edit for nearly thirty years.",
       "On Tuesday nights hundreds of young people sometimes came to his class. For Rabbi Alpern the size of the crowd posed a very practical problem. How could he get to know each student?",
       "His solution was to divide the class into smaller groups. Years earlier, as a school principal, he had stood at the gate every morning to greet each of the four hundred children with a smile."
     ]

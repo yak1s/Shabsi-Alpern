@@ -169,11 +169,11 @@ const MORE = {
   wedding: [['A wedding in Crown Heights']],
   esther: [['A Majestosa Esther'], ['The Alpern family', /Esther|Kazen|sisters|four children/]],
   blessings: [['The first house', /Hodakov|mashke|bottles/]],
-  building: [['The first house'], ['How a street received its name', /1973|1979|5739|770/]],
+  building: [['The first house', /Garrini|mezuzah|number 60|Cahen|5737/], ['A 770 in São Paulo']],
   tanyas: [['Eighty-three becomes one hundred'], ['Thirty-three days on the road'], ['A press in East Germany']],
   antarctica: [['A call from Antarctica']],
   'decree-1': [['How a street received its name']], 'decree-2': [['How a street received its name']], 'decree-3': [['How a street received its name']],
-  'wall-letter-1': [['How a street received its name', /Dedication|1979|1973/]], 'wall-letter-6': [['How a street received its name']],
+  'wall-letter-1': [['A 770 in São Paulo', /Dedication|1979/]], 'wall-letter-6': [['The first house', /5737/], ['How a street received its name']],
   'rua-chabad': [['How a street received its name']],
 };
 function moreHTML(key) {
@@ -620,8 +620,8 @@ const lifeYears=[
  [1955,'Studying at 770 Eastern Parkway','1954–55'],[1960,'Marriage to Esther Kazen'],
  [1961,'Arrival in Rio de Janeiro'],[1964,'Teaching in São Paulo','c. 1964'],
  [1973,'The first Beit Chabad house'],[1976,'Rua Chabad gets its name'],
- [1979,'Beit Chabad Central opens'],[1984,'A hundred towns in 33 days'],
- [1990,'A Tanya from the Rebbe'],[2001,'Projeto Felicidade begins'],
+ [1977,'Synagogue, mikveh and library open'],[1984,'A hundred towns in 33 days'],
+ [1990,'A Tanya from the Rebbe'],[2001,'Projeto Felicidade begins'],[2002,'The 770-style building opens'],
  [2006,'Yael Alpern founds Projeto Lev'],[2011,'Fifty years in Brazil'],
  [2018,'Projeto Felicidade honoured'],[2026,'Rabbi Alpern turns ninety']
 ];

@@ -36,7 +36,7 @@ export const photos = {
   haggadah: { src: "haggadah-tzuf-amarim.jpg", en: "The Haggadah *Tzuf Amarim*, with a *haskama* by the Rebbe's father, which Rabbi Alpern gave to the Rebbe.", pt: "A Hagadá *Tsuf Amarim*, com uma haskamá do pai do Rebe.", source: "A Chassidisher Derher", url: "https://derher.org/wp-content/uploads/85-Elul-5779-Rabbi-Shabsi-Halperin-and-his-shlichus-to-Brazil-1.pdf" },
   meeting: { src: "meeting-baalei-batim.jpg", en: "In a meeting with *baalei batim*.", pt: "Em reunião com membros da comunidade.", source: "Library of Agudas Chasidei Chabad · A Chassidisher Derher", url: "https://derher.org/wp-content/uploads/85-Elul-5779-Rabbi-Shabsi-Halperin-and-his-shlichus-to-Brazil-1.pdf" },
   speaking: { src: "speaking-5751.jpg", en: "Rabbi Alpern speaking, 5751 (1990).", pt: "O Rabino Alpern discursando, 5751 (1990).", source: "Library of Agudas Chasidei Chabad · A Chassidisher Derher", url: "https://derher.org/wp-content/uploads/85-Elul-5779-Rabbi-Shabsi-Halperin-and-his-shlichus-to-Brazil-1.pdf" },
-  "rua-chabad": { src: "rua-chabad.jpg", en: "*Rua Chabad*, beneath the words *ao teu próximo como a ti mesmo*.", pt: "Rua Chabad: ama ao teu próximo como a ti mesmo.", source: "A Chassidisher Derher", url: "https://derher.org/wp-content/uploads/85-Elul-5779-Rabbi-Shabsi-Halperin-and-his-shlichus-to-Brazil-1.pdf" },
+  "rua-chabad": { src: "rua-chabad.jpg", en: "*Rua Chabad*, beneath a sign with the verse *“…e amarás ao teu próximo como a ti mesmo”*: “…and you shall love your neighbour as yourself” (Leviticus 19:18).", pt: "Rua Chabad, sob a placa “…e amarás ao teu próximo como a ti mesmo.” (Levítico 19:18)", source: "A Chassidisher Derher", url: "https://derher.org/wp-content/uploads/85-Elul-5779-Rabbi-Shabsi-Halperin-and-his-shlichus-to-Brazil-1.pdf" },
   ceremony: { src: "public-ceremony.jpg", en: "Rabbi Alpern greeting a guest at a public ceremony.", pt: "O Rabino Alpern cumprimenta um convidado em uma cerimônia.", source: "A Chassidisher Derher", url: "https://derher.org/wp-content/uploads/85-Elul-5779-Rabbi-Shabsi-Halperin-and-his-shlichus-to-Brazil-1.pdf" },
   farbrengen: { src: "", en: "A community *farbrengen* in São Paulo, 2012.", pt: "Um *farbrengen* comunitário em São Paulo, 2012.", source: "COLlive", url: "https://collive.com/community-gathers-with-guest/" },
   "kinus-5748": { src: "kinus-hashluchim-5748.jpg", en: "Rabbi Alpern speaking at the Kinus Hashluchim, beneath a banner welcoming the First International Conference of Shluchim, 1 Kislev 5748 (November 22, 1987).", pt: "O Rabino Alpern discursa no Kinus Hashluchim, sob a faixa do Primeiro Congresso Internacional de Shluchim, 1º de Kislev de 5748.", source: "Photo: Mordechai Baron · JEM (Jewish Educational Media) 147956" },
@@ -149,20 +149,21 @@ export const chapters = [
     ],
   },
   {
-    object: "blessings", era: "1973", heb: "2 Kislev 5734", greg: "November 27, 1973",
-    title: "A house of their own",
+    object: "blessings", era: "1973", heb: "Chanukah 5734", greg: "December 19, 1973",
+    title: "The first Beit Chabad house",
     body: [
-      `After ten years in São Paulo's schools, on November 27, 1973, the Alperns acquired the first house of Beit Chabad do Brasil. That year Esther launched *Chabad News*, which she edited until 2002. On Tuesday nights his classes drew hundreds of young people, later split into smaller groups so each could be mentored personally.`,
+      `After ten years in São Paulo's schools, the Alperns opened Beit Chabad do Brasil on the first night of Chanukah, December 19, 1973, in a rented house on Rua Giácomo Garrini. That year Esther launched *Chabad News*, which she edited until 2002. On Tuesday nights his classes drew hundreds of young people, later split into smaller groups so each could be mentored personally.`,
       `Soon afterwards, at a Shabbos *farbrengen* in 770, the Rebbe handed him a bottle of *mashke*:`,
     ],
     quote: { yi: "Far dem mosad, far di shtot, un far di medinah.", en: "For the institution, for the city, and for the country." },
   },
   {
-    object: "building", era: "1974–1979", heb: "5734–5739", greg: "1974–1979",
+    object: "building", era: "1976–2002", heb: "5736–5762", greg: "1976–2002",
     title: "A 770 in São Paulo",
     body: [
-      `The São Paulo headquarters was formally opened in 1974. In 1976 a community member came forward to fund a new synagogue building, a story he tells in JEM's *Someone's Praying for Him*. That year the City Council named him a *Cidadão Paulistano*, an honorary citizen of São Paulo, presented at City Hall on 2 Nissan 5737 (March 21, 1977).`,
-      `In 5739 (1979) Beit Chabad Central was inaugurated at Rua Dr. Melo Alves 580 in Cerqueira César, in a building modelled on 770 Eastern Parkway, with daily *Nusach Ari* prayers, a *beis midrash*, a library and a publications centre.`,
+      `In 1976 the benefactor Elie Horn bought the house across the street from the rented one; it is still Beit Chabad's entrance on Rua Chabad. A community member came forward to fund a new synagogue, a story Rabbi Alpern tells in JEM's *Someone's Praying for Him*. That June the city renamed the street Rua Chabad, and in December the City Council named him a *Cidadão Paulistano*, an honorary citizen of São Paulo, presented on 2 Nissan 5737 (March 21, 1977).`,
+      `On 1 Nissan 5737 (March 20, 1977) Beit Chabad inaugurated its first headquarters of its own, with a new synagogue, a *mikveh* and a library, and celebrated the street's new name. In 1979 Governor Paulo Maluf inaugurated its house of study. Later Beit Chabad bought number 54, a former embassy, and joined the two houses.`,
+      `The building modelled on 770 Eastern Parkway came last. In 1995 Beit Chabad decided it needed more space. The only lot available, on Rua Dr. Melo Alves, backed onto its houses; it was bought with borrowed money, and for a time the work stopped for lack of funds. The building at Rua Dr. Melo Alves 580 was inaugurated on 11 Nissan 5762 (March 24, 2002), the Rebbe's hundredth birthday. It has daily *Nusach Ari* prayers, a *beis midrash*, a library and a publications centre.`,
     ],
   },
   {
@@ -271,18 +272,19 @@ export const albums = {
     spreads: [
       { era: "1961–1963", title: "A foothold in Rio", photo: "early-speech", text: `Following the Rebbe's guidance toward Rio's two *Anash* families while reviving the local school and shul.` },
       { era: "1964–1973", title: "Ten years in the classroom", photo: "meeting", text: `A decade as teacher and principal in São Paulo before opening an independent Chabad centre.` },
-      { era: "27 November 1973", title: "The first house", photo: null, text: `Beit Chabad do Brasil acquires its first house. *Chabad News* begins. The Rebbe's *mashke* blessing follows. (Rabbi Alpern tells the story in *Histórias com o Rebe*, episode 4.)` },
-      { era: "1974", title: "Tuesday nights", photo: "speaking", text: `Tuesday night classes draw hundreds of young people, divided into groups for personal mentoring. The headquarters is formally opened in 1974.` },
+      { era: "19 December 1973", title: "The first house", photo: null, text: `On the first night of Chanukah, Beit Chabad do Brasil opens in a rented house on Rua Giácomo Garrini. *Chabad News* begins. The Rebbe's *mashke* blessing follows.` },
+      { era: "The 1970s", title: "Tuesday nights", photo: "speaking", text: `Tuesday night classes draw hundreds of young people, divided into groups for personal mentoring.` },
       { era: "1976–1977", title: "Cidadão Paulistano", photo: "city-hall", text: `The City Council's *Decreto Legislativo nº 22* of 1976 makes him an honorary citizen; the title is presented at City Hall on 2 Nissan 5737 (March 21, 1977).` },
-      { era: "1976–1979", title: "Building the 770", photo: "facade", text: `A supporter funds a new synagogue in 1976. In 5739 (1979) the 770-styled Beit Chabad Central opens.` },
-      { era: "Rua Dr. Melo Alves 580", title: "The sanctuary", photo: "sanctuary", text: `Daily *Nusach Ari* prayers, a *beis midrash*, a library and a publications centre in Cerqueira César.` },
+      { era: "1976–1979", title: "A house of its own", photo: null, text: `In 1976 a benefactor buys the house across the street, and a supporter funds a new synagogue. Synagogue, *mikveh* and library open on 1 Nissan 5737 (March 20, 1977); in 1979 the governor opens a house of study.` },
       { era: "Shevat–Adar I 5744", title: "100 Tanyas in 33 days", photo: "tanyas", text: `The pledge grows from 83 cities to 100. The Rebbe gives $2,040. Two crews print across Brazil, and on 13 Adar I the Tanyas are presented in an acrylic map of Brazil.` },
       { era: "1984", title: "The Antarctica Tanya", photo: null, text: `A press reaches the Brazilian base in Antarctica. Someone at the base calls at 3 a.m. to learn chapter five; the title pages are corrected to name the base.` },
       { era: "c. 5744", title: "Suriname on television", photo: "suriname", text: `A communal Bar Mitzvah for 17 Jews in Suriname, broadcast on national television.` },
       { era: "Across Brazil", title: "Kinus HaShluchim", photo: "curitiba", text: `Chabad centres in Curitiba, Belo Horizonte, Porto Alegre, Morumbi and Itaim; 85 to 90 *shluchim* at the regional *Kinus*.` },
       { era: "April 2001", title: "Projeto Felicidade", photo: "felicidade", text: `Recreation and joy for more than 2,000 children with cancer, featured in *Veja São Paulo*, supported by a Hebraica auction and honoured by the State Assembly.` },
+      { era: "11 Nissan 5762", title: "Building the 770", photo: "facade", text: `On a lot behind the first houses, bought with borrowed money, the 770-styled building opens on March 24, 2002, the Rebbe's hundredth birthday.` },
+      { era: "Rua Dr. Melo Alves 580", title: "The sanctuary", photo: "sanctuary", text: `Daily *Nusach Ari* prayers, a *beis midrash*, a library and a publications centre in Cerqueira César.` },
       { era: "2000s–today", title: "Honours", photo: "ceremony", text: `The *Medalha dos Bandeirantes*, the Assembly's *Colar de Honra*, and a delegation received by President Lula. In *Morashá* he speaks about vocational care for young people.` },
-      { era: "2013–2026", title: "Forty years and counting", photo: "rua-chabad", text: `Beit Chabad's 40th anniversary on November 27, 2013, and studies of Brazilian Chabad at USP and PUC Minas.` },
+      { era: "2013–2026", title: "Forty years and counting", photo: "rua-chabad", text: `Beit Chabad's 40th anniversary on the first night of Chanukah, November 27, 2013, and studies of Brazilian Chabad at USP and PUC Minas.` },
     ],
   },
 };
@@ -457,14 +459,15 @@ export const stories = {
     meta: "Rua Dr. Melo Alves 580 · Cerqueira César, São Paulo",
     photo: "facade",
     steps: [
-      ["27 Nov 1973", "The first house of Beit Chabad do Brasil (2 Kislev 5734)."],
-      ["1974", "The São Paulo headquarters is formally inaugurated."],
-      ["1976", "A community member funds a new synagogue building."],
-      ["1976–77", "*Cidadão Paulistano*: honorary citizenship, presented at City Hall."],
-      ["5739 · 1979", "Beit Chabad Central opens, modelled on 770 Eastern Parkway."],
+      ["19 Dec 1973", "Beit Chabad opens on the first night of Chanukah, in a rented house at Rua Giácomo Garrini 9."],
+      ["1976", "Elie Horn buys the house across the street, number 60. The street is renamed Rua Chabad (Decree 13.091, 16 June 1976)."],
+      ["20 Mar 1977", "The first headquarters of its own is inaugurated on 1 Nissan 5737: synagogue, *mikveh*, library and the new street name."],
+      ["1979", "Governor Paulo Maluf inaugurates the house of study. Later number 54, once an embassy, is bought and the two houses are joined."],
+      ["From 1995", "Short of space, Beit Chabad buys the only lot available on Rua Dr. Melo Alves, behind its houses, with borrowed money."],
+      ["24 Mar 2002", "The 770-styled building at Rua Dr. Melo Alves 580 is inaugurated on 11 Nissan 5762, the Rebbe's hundredth birthday."],
     ],
-    body: [`Each date marks a stage of one project. The founding is counted from the first house in 1973; the 770-styled building came six years later.`],
-    links: [{ label: "Histórias com o Rebe, ep. 4: A compra da casa", url: "https://www.youtube.com/watch?v=Qq7k7X1rKq4" }],
+    body: [`The properties came one at a time, each a stage of one project. Rabbi Alpern dates the inauguration of the 770-styled building to 11 Nissan 5762; one later caption in *BC News* gives the year as 2000.`],
+    links: [{ label: "Histórias com o Rebe, ep. 4: A compra da casa", url: "https://www.youtube.com/watch?v=Qq7k7X1rKq4" }, { label: "Rabbi Alpern, Memórias, BC News nº 8, 10, 12, 15, 16 and 21 (2012–2013)" }],
   },
   tanyas: {
     title: "One hundred Tanyas in 33 days",
@@ -508,8 +511,8 @@ export const about = {
   facts: [
     ["Born", "1 Elul 5696 · August 19, 1936 · Dokshitz"],
     ["Arrived in Brazil", "7 Av 5721 · July 20, 1961 · Rio de Janeiro"],
-    ["Founded", "Beit Chabad do Brasil · November 27, 1973"],
-    ["Synagogue", "Beit Chabad Central, Rua Dr. Melo Alves 580 · opened 5739 (1979)"],
+    ["Founded", "Beit Chabad do Brasil · Chanukah 5734 (December 19, 1973)"],
+    ["Synagogue", "Beit Chabad Central, Rua Dr. Melo Alves 580 · building inaugurated 11 Nissan 5762 (March 24, 2002)"],
     ["Also founded", "Projeto Felicidade · April 2001"],
     ["Honours", "Cidadão Paulistano (1976) · Medalha dos Bandeirantes (2003)"],
     ["Parents", "Rabbi Menachem Mendel and Mrs. Musia Alperin"],
@@ -650,7 +653,7 @@ export const videos = [
   { title: "Um Minuto de Tanya", by: "Beit Chabad Central", len: "about 1 min each", yt: ["ftcOOkWDZJs", "rXZppHGX5TI", "8sNQ_cE0oaA", "9Q9JrBw4_YA", "iB5ymXlqqBE"], ytNote: "Episodes 1–4 and 13. The presenter has not been confirmed.", text: "A short Portuguese video series on the Tanya.", url: "https://www.beitchabad.org.br/templates/articlecco_cdo/aid/3045151/jewish/Um-Minuto-de-Tanya.htm" },
 ];
 
-export const timeline = [["1 Elul 5696", "19 Aug 1936", "Born in Dokshitz, an only child in a Chabad family"], ["c. 5700", "c. 1939–40", "Escape to the USA; hosted by Reb Yochanan Gordon; father rov and shochet in Cincinnati"], ["c. 5707", "c. 1946–47", "His father takes a post at Bnei Yaakov Nusach Ari in Worcester."], ["5709–5710", "c. 1949", "Tomchei Tmimim, Bedford and Dean; yechidus with the Frierdiker Rebbe; Bar Mitzvah letter"], ["c. 5710", "c. 1950", "Family moves to Crown Heights; yearly birthday yechidusen begin. During the transition in leadership the Rebbe calls Worcester before his mother’s surgery."], ["c. 5713", "c. 1953", "Tonsil surgery at 17; the Rebbe asks to be told when it's over"], ["5715", "1954–55", "Goes up to 770; kos shel bracha blessing ends two months of headaches"], ["17 Kislev 5721", "6 Dec 1960", "Marries Esther Kazen"], ["21 Nissan 5721", "7 Apr 1961", "The Brazilian visitor; the Rebbe approves the move"], ["2 Av 5721", "15 Jul 1961", "The Rebbe speaks about distant shlichus"], ["c. 3 Av 5721", "c. 16 Jul 1961", "The blinds stay closed and the flight is delayed. The first departure date is inferred from the 48-hour delay."], ["5 Av 5721", "18 Jul 1961", "Blinds open in farewell"], ["7 Av 5721", "20 Jul 1961", "Arrives in Rio de Janeiro"], ["c. 5724", "c. 1963–64", "The move to São Paulo, Gemara in Portuguese and Esther’s visits to four cities in New England."], ["13 Av 5726", "30 Jul 1966", "The Rebbe responds to his report"], ["2 Kislev 5734", "27 Nov 1973", "First house of Beit Chabad do Brasil; Chabad News begins; the mashke"], ["5734–5735", "1974", "São Paulo headquarters inaugurated"], ["5736–5737", "1976–77", "Donor funds new synagogue; Rua Chabad named (16 Jun 1976); Cidadão Paulistano (DL 22, 27 Dec 1976; presented 21 Mar 1977)"], ["5739", "1979", "Beit Chabad Central opens, Rua Dr. Melo Alves 580"], ["3 Shevat 5744", "7 Jan 1984", "He raises his pledge to 100 cities. A written answer and $2,040 follow on Sunday."], ["13 Adar I 5744", "16 Feb 1984", "Presents the 100 Tanyas"], ["5744", "1984", "Tanya printed in Antarctica; televised Bar Mitzvah in Suriname"], ["1 Kislev 5748", "22 Nov 1987", "Speaks at the Kinus Hashluchim"], ["5749–5752", "1989–92", "The family photographed with the Rebbe (JEM)"], ["10 Shevat 5750", "5 Feb 1990", "Receives a Tanya from the Rebbe"], ["Nissan 5761", "Apr 2001", "Founds Projeto Felicidade"], ["11–12 Nissan 5762", "24–25 Mar 2002", "New Beit Chabad headquarters inaugurated; Oval Office with President Bush"], ["5 Menachem Av 5762", "14 Jul 2002", "Passing of Rebbetzin Esther Alpern"], ["5764", "10 Nov 2003", "Medalha dos Bandeirantes"], ["5764", "2004", "Passing of his father"], ["5766", "2006", "Mrs. Yael Alpern founds Projeto Lev"], ["23 Cheshvan 5769", "21 Nov 2008", "Workshop at the international Kinus HaShluchim"], ["12 Av 5769", "2 Aug 2009", "Speaks in Florida on 48 years of shlichus"], ["Kislev 5771", "Nov 2010", "Records My Encounter interviews for JEM"], ["5771", "2011", "Gala dinner: fifty years of shlichus"], ["5773–5774", "2013", "Memórias do Coração (July); Beit Chabad's 40th (27 Nov)"], ["29 Shevat 5775", "18 Feb 2015", "Addresses 90 rabbis at Brazil's regional Kinus"], ["5776–5777", "2016", "Farbrengen for his 80th birthday"], ["21 Iyar 5779", "26 May 2019", "Guest speaker at Rebbetzin Shula Kazen's memorial in Cleveland"], ["Elul 5779 – Cheshvan 5780", "Sep–Oct 2019", "Derher profile; Folha column by Nizan Guanaes"], ["2 Adar 5785", "3 Mar 2025", "17th Congresso de Shluchim do Rebe, São Paulo (group photo)"], ["1 Elul 5786", "14 Aug 2026", "Turns ninety: 65 years in Brazil"]];
+export const timeline = [["1 Elul 5696", "19 Aug 1936", "Born in Dokshitz, an only child in a Chabad family"], ["c. 5700", "c. 1939–40", "Escape to the USA; hosted by Reb Yochanan Gordon; father rov and shochet in Cincinnati"], ["c. 5707", "c. 1946–47", "His father takes a post at Bnei Yaakov Nusach Ari in Worcester."], ["5709–5710", "c. 1949", "Tomchei Tmimim, Bedford and Dean; yechidus with the Frierdiker Rebbe; Bar Mitzvah letter"], ["c. 5710", "c. 1950", "Family moves to Crown Heights; yearly birthday yechidusen begin. During the transition in leadership the Rebbe calls Worcester before his mother’s surgery."], ["c. 5713", "c. 1953", "Tonsil surgery at 17; the Rebbe asks to be told when it's over"], ["5715", "1954–55", "Goes up to 770; kos shel bracha blessing ends two months of headaches"], ["17 Kislev 5721", "6 Dec 1960", "Marries Esther Kazen"], ["21 Nissan 5721", "7 Apr 1961", "The Brazilian visitor; the Rebbe approves the move"], ["2 Av 5721", "15 Jul 1961", "The Rebbe speaks about distant shlichus"], ["c. 3 Av 5721", "c. 16 Jul 1961", "The blinds stay closed and the flight is delayed. The first departure date is inferred from the 48-hour delay."], ["5 Av 5721", "18 Jul 1961", "Blinds open in farewell"], ["7 Av 5721", "20 Jul 1961", "Arrives in Rio de Janeiro"], ["c. 5724", "c. 1963–64", "The move to São Paulo, Gemara in Portuguese and Esther’s visits to four cities in New England."], ["13 Av 5726", "30 Jul 1966", "The Rebbe responds to his report"], ["Chanukah 5734", "19 Dec 1973", "Beit Chabad do Brasil opens in a rented house; Chabad News begins; the mashke"], ["5736–5737", "1976–77", "Elie Horn buys the house at Rua Chabad 60; donor funds new synagogue; Rua Chabad named (16 Jun 1976); Cidadão Paulistano (DL 22, 27 Dec 1976; presented 21 Mar 1977); first own headquarters inaugurated (1 Nissan 5737, 20 Mar 1977)"], ["5739", "1979", "Governor Paulo Maluf inaugurates Beit Chabad's house of study"], ["3 Shevat 5744", "7 Jan 1984", "He raises his pledge to 100 cities. A written answer and $2,040 follow on Sunday."], ["13 Adar I 5744", "16 Feb 1984", "Presents the 100 Tanyas"], ["5744", "1984", "Tanya printed in Antarctica; televised Bar Mitzvah in Suriname"], ["1 Kislev 5748", "22 Nov 1987", "Speaks at the Kinus Hashluchim"], ["5749–5752", "1989–92", "The family photographed with the Rebbe (JEM)"], ["10 Shevat 5750", "5 Feb 1990", "Receives a Tanya from the Rebbe"], ["Nissan 5761", "Apr 2001", "Founds Projeto Felicidade"], ["11–12 Nissan 5762", "24–25 Mar 2002", "The 770-styled building at Rua Dr. Melo Alves 580 inaugurated; Oval Office with President Bush"], ["5 Menachem Av 5762", "14 Jul 2002", "Passing of Rebbetzin Esther Alpern"], ["5764", "10 Nov 2003", "Medalha dos Bandeirantes"], ["5764", "2004", "Passing of his father"], ["5766", "2006", "Mrs. Yael Alpern founds Projeto Lev"], ["23 Cheshvan 5769", "21 Nov 2008", "Workshop at the international Kinus HaShluchim"], ["12 Av 5769", "2 Aug 2009", "Speaks in Florida on 48 years of shlichus"], ["Kislev 5771", "Nov 2010", "Records My Encounter interviews for JEM"], ["5771", "2011", "Gala dinner: fifty years of shlichus"], ["5773–5774", "2013", "Memórias do Coração (July); Beit Chabad's 40th (27 Nov)"], ["29 Shevat 5775", "18 Feb 2015", "Addresses 90 rabbis at Brazil's regional Kinus"], ["5776–5777", "2016", "Farbrengen for his 80th birthday"], ["21 Iyar 5779", "26 May 2019", "Guest speaker at Rebbetzin Shula Kazen's memorial in Cleveland"], ["Elul 5779 – Cheshvan 5780", "Sep–Oct 2019", "Derher profile; Folha column by Nizan Guanaes"], ["2 Adar 5785", "3 Mar 2025", "17th Congresso de Shluchim do Rebe, São Paulo (group photo)"], ["1 Elul 5786", "14 Aug 2026", "Turns ninety: 65 years in Brazil"]];
 
 
 
@@ -735,7 +738,11 @@ export const sources = [
   ""
  ],
  [
-  "Câmara Municipal de São Paulo, Decreto Legislativo nº 22/1976. Prefeitura de São Paulo, Decreto nº 13.091/1976. Dicionário de Ruas, Rua Chabad.",
+  "Câmara Municipal de São Paulo, Decreto Legislativo nº 22/1976. Prefeitura de São Paulo, Decretos nº 9.215/1970, 13.091/1976, 41.664/2002 and 58.396/2018. Dicionário de Ruas, Rua Chabad.",
+  ""
+ ],
+ [
+  "BC News, Beit Chabad Central: Rabbi Shabsi Alpern, Memórias, nº 8, 10, 11, 12, 15, 16 and 21 (2012–2013); nº 1, 23 and 27. Chabad News, special issue, Nissan 5737 (March 1977).",
   ""
  ],
  [
@@ -816,9 +823,10 @@ export const screenLoop = [
   ["1936", "Dokshitz"],
   ["1961", "Rio de Janeiro"],
   ["1973", "Beit Chabad do Brasil"],
-  ["1979", "Rua Dr. Melo Alves 580"],
+  ["1976", "Rua Chabad"],
   ["1984", "100 Tanyas in 33 days"],
   ["2001", "Projeto Felicidade"],
+  ["2002", "Rua Dr. Melo Alves 580"],
   ["2026", "Ninety years · 65 in Brazil"],
 ];
 
@@ -881,7 +889,7 @@ export const objects = {
 
 // The framed documents on the wall by the door, as far as they can be read in photographs of the office.
 export const docs = {
-  "wall-letter-1": { photo: "letter-1", title: "To the dedication of the new Chabad House", meta: "Letter of the Rebbe · English · c. 5739 (1979)", body: [`Addressed *"To All Participants in the Dedication of the New Chabad House, S.P. Brazil"*. Beit Chabad's house at Rua Dr. Melo Alves was inaugurated in 5739 (1979), so the letter most likely belongs to that occasion.`] },
+  "wall-letter-1": { photo: "letter-1", title: "To the dedication of the new Chabad House", meta: "Letter of the Rebbe · English · c. 5739 (1979)", body: [`Addressed *"To All Participants in the Dedication of the New Chabad House, S.P. Brazil"*. The Rebbe wrote a separate letter for the inauguration of the synagogue, *mikveh* and library in 5737 (1977). In 1979 Governor Paulo Maluf inaugurated Beit Chabad's house of study, so this letter most likely belongs to that occasion.`] },
   "wall-letter-2": { photo: "letter-2", title: "A letter of the Rebbe", meta: "Hebrew · on the Rebbe's letterhead", body: [`A letter of the Rebbe in Hebrew. Its date and subject cannot be read with confidence in the photographs we worked from, so we leave it undescribed rather than guess.`] },
   "wall-letter-3": { photo: "letter-3", title: "To the \"Bar-Mitzvah\" banquet", meta: "Letter of the Rebbe · English · 15 Menachem Av", body: [`Addressed to the *"Bar-Mitzvah"* banquet of Beit Chabad of Brazil and dated 15 Av. The quotation marks suggest the organisation's own thirteenth year rather than a boy's: Beit Chabad was founded in 1973. The year of the letter is not legible in our photograph.`] },
   "wall-letter-4": { photo: "letter-4", title: "A letter of the Rebbe", meta: "Hebrew · on the Rebbe's letterhead", body: [`A letter of the Rebbe in Hebrew. Its date and subject cannot be read with confidence in the photographs we worked from, so we leave it undescribed rather than guess.`] },
@@ -990,29 +998,46 @@ export const longStory=[
  [
   "The first house",
   [
-   "After ten years in São Paulo's schools, on 2 Kislev 5734 (27 November 1973), the Alperns acquired the first house of Beit Chabad do Brasil. The founding date is counted from this. The 40th anniversary was marked on 27 November 2013.",
-   "He tells the story of the purchase, and the remarkable turn of events that day, in Histórias com o Rebe, episode 4 (in Portuguese).",
+   "After ten years in São Paulo's schools, Rabbi Alpern set out to open a Beit Chabad. He looked for a house to rent on a small street, thinking a small street might one day be easier to rename Rua Chabad, and found a good house at Rua Giácomo Garrini 9, in the Jardins.",
+   "The owner would not hand over the key until he found a guarantor. She gave it to him a few hours before the first Chanukah candle, and on that first night of Chanukah, 19 December 1973, Joseph Safra affixed the mezuzah at the entrance, with only Rabbi and Rebbetzin Alpern watching. Beit Chabad keeps its anniversaries at Chanukah: the 40th fell on 27 November 2013, the first night of Chanukah that year.",
    "The same year Esther launched Chabad News, which she edited from its first issue until 2002.",
    "When the Beis Chabad opened, he reported it to Rabbi Hodakov by phone. The answer was \"Azkir al hatziyon\", \"I will mention it at the resting place [of the Frierdiker Rebbe]\". He admits he was a little disappointed, so he flew to New York for Shabbos. At the farbrengen the Rebbe called him over and handed him a bottle of mashke: \"Far dem mosad, far di shtot, un far di medinah\", \"For the institution, for the city, and for the country.\" He flew back to Brazil that same night.",
    "Over the years the Rebbe gave him several bottles on his own initiative. He never brought one to Mazkirus beforehand, as people usually did.",
    "The Beis Chabad quickly became popular with young people. At times a few hundred came to his Tuesday-night class, and it had to be split into groups so each person could get personal attention.",
-   "The São Paulo headquarters formally opened in 1974.",
-   "In 1976 a community member came forward to fund a new synagogue building. He tells the story in JEM's Someone's Praying for Him."
+   "One Shabbos afternoon, with the house packed with young people, a young businessman who already supported Beit Chabad asked how he could help more. Rabbi Alpern told him of a house for sale across the street. They crossed over, and on Monday morning he bought it. That house, number 60, is still Beit Chabad's entrance on Rua Chabad. A photograph of 1976 shows the benefactor Elie Horn and Rabbi Alpern celebrating the purchase, and Raphael Horn and Edmond Safra brought a copy of its key to the Rebbe in New York.",
+   "He tells the story of the purchase, and the remarkable turn of events that day, in Histórias com o Rebe, episode 4 (in Portuguese).",
+   "The new house was small, with a large plot behind it. In 1976 a community member came forward to fund a new synagogue building; Rabbi Alpern tells the story in JEM's Someone's Praying for Him. Mira and Henri Cahen took on the building of the synagogue and the mikveh.",
+   "On 1 Nissan 5737 (20 March 1977) Beit Chabad inaugurated its first headquarters of its own, with the new synagogue, the mikveh and a library, and celebrated the street's new name. Rabbi Alpern chose the day on which the Mishkan in the desert was inaugurated, close to the Rebbe's 75th birthday. Chabad News marked the triple inauguration with a special issue, and the Rebbe's letter for the occasion, dated Rosh Chodesh Adar 5737, hangs framed in the study.",
+   "Rabbi Alpern tells these stages in his Memórias column in BC News, nº 8, 10, 12 and 21 (2012–2013)."
   ]
  ],
  [
   "How a street received its name",
   [
    "Decreto nº 13.091 of 16 June 1976, signed by Mayor Olavo Egydio Setúbal, named the street \"Chabád\". It was formerly Rua Giácomo Garrini (the city's file on that name dates from 1936) and runs from Rua Melo Alves to Avenida Rebouças, between Rua Oscar Freire and Rua Estados Unidos, beside Beit Chabad.",
+   "Rabbi Alpern tells how it happened. Councilman David Roysen invited Mayor Setúbal to Beit Chabad to hear him lecture on love of one's neighbour, and Rabbi Alpern asked him to rename the street for the inauguration of the new synagogue. He also asked that the name of Giácomo Garrini, an Italian patriot, be given to another street, and a new avenue in Jabaquara received it. The mayor expected it to take two months; it took less than two weeks. When Rabbi Alpern went to thank him, the mayor said it had come by jet. A photograph of 1976 shows the visit to his office.",
+   "On the corner, above the street plates for Rua Dr. Melo Alves and Rua Chabad, a blue sign quotes Leviticus 19:18: “…e amarás ao teu próximo como a ti mesmo”, “…and you shall love your neighbour as yourself.” The special issue of Chabad News for the inauguration in Nissan 5737 carried the signs on its cover.",
    "The city's street dictionary has the entry (Jardim Paulista, Pinheiros subprefecture).",
    "A later decree, nº 22.093 of 9 April 1986 (Mayor Jânio Quadros), named Travessa Alcides Cyrillo, a private alley off Rua Melo Alves between Rua Estados Unidos and Rua Chabad.",
    "A separate Rua Lubavitch, in Bom Retiro, was named in 1989 under a bill by councilman Walter Feldman.",
    "The City Council's Decreto Legislativo nº 22 of 27 December 1976 made him a Cidadão Paulistano. It was presented at City Hall on 2 Nissan 5737 (21 March 1977). A Derher photo shows the ceremony.",
-   "In 5739 (1979) Beit Chabad Central was inaugurated at Rua Dr. Melo Alves 580, Cerqueira César, in a building modelled on 770 Eastern Parkway. It has daily Nusach Ari prayers, a beis midrash, a library and a publications centre.",
-   "Postal code (IPEA civil-society registry): CEP 01417-010.",
-   "In 5738–5739 the Rebbe answered him (a ma'aneh) about Petrópolis students teaching at São Paulo's new Beis HaMidrash.",
+   "Rabbi Alpern tells the story in his Memórias column, BC News nº 10 (August 2012)."
+  ]
+ ],
+ [
+  "A 770 in São Paulo",
+  [
+   "In 1979 Governor Paulo Maluf inaugurated Beit Chabad's house of study. In 5738–5739 the Rebbe answered Rabbi Alpern (a ma'aneh) about Petrópolis students teaching at São Paulo's new Beis HaMidrash.",
    "A letter of the Rebbe on his office wall is addressed \"To All Participants in the Dedication of the New Chabad House, S.P. Brazil\", most likely for the 5739 opening.",
-   "The acquisition in 1973, formal opening in 1974, funding of the synagogue in 1976 and dedication in 1979 mark successive stages of the same undertaking."
+   "Later Beit Chabad bought number 54, where an embassy had been, and joined the two houses. Rabbi Alpern wrote to the Rebbe that the first street in the world named for the movement, in the Old City of Jerusalem, has the number 53, and that he hoped number 54 would be a worthy continuation.",
+   "The building modelled on 770 Eastern Parkway came last. In 1995 Beit Chabad decided it needed more space. A lot came up on Rua Melo Alves, the only one available, and it backed onto the headquarters on Rua Chabad. There was no money to buy it, let alone build, so it was bought with borrowed money, and friends were invited to dedicate rooms with plaques. Halfway through, the work stopped for lack of funds.",
+   "The lot is only ten metres wide. The work began during a Kinus of Brazil's shluchim, by knocking through a wall between the old building and the new lot.",
+   "The building at Rua Dr. Melo Alves 580, Cerqueira César, was inaugurated on 11 Nissan 5762 (24 March 2002), in honour of the Rebbe's hundredth birthday. The next day Rabbi Alpern was in the Oval Office. That is the date he gives in BC News nº 16; one later caption in BC News gives the year as 2000, and a description of the mikveh says it opened in 2000.",
+   "The building is named Edifício Adelia e Joseph Nigri, for the parents of the benefactor Meyer Nigri, and Hechal Menachem. The architect was Claudia Napchen. Charles Cambur was the engineer in charge, and his firm put up the building.",
+   "It has daily Nusach Ari prayers, a beis midrash, a library and a publications centre. Postal code (IPEA civil-society registry): CEP 01417-010.",
+   "In official records the institution goes back further. The city's decree of public utility nº 9.215 of 19 December 1970 named the Sociedade Israelita de Beneficência \"Ezra\", then at Rua Guarani 62 in Bom Retiro. Decree nº 41.664 of 4 February 2002 rewrote it for the Sociedade Israelita de Beneficência Beit Chabad do Brasil, at Rua Chabad 60, and decree nº 58.396 of 4 September 2018 for the Associação Israelita de Beneficência Beit Chabad do Brasil. The federal register of companies dates the entity to 3 October 1967. BC News prints in every issue that Beit Chabad was declared of federal public utility by decree nº 86.871 of 25 January 1982.",
+   "A rented house in 1973, a house of its own in 1976, the synagogue, mikveh and library in 1977, the house of study in 1979, the house of the former embassy, and in 2002 the building modelled on 770: the properties came one at a time.",
+   "Rabbi Alpern tells these stages in his Memórias column, BC News nº 11, 15, 16 and 21 (2012–2013)."
   ]
  ],
  [

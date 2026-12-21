@@ -2637,6 +2637,8 @@ export async function createStudy(canvas, opt = {}) {
     },{scale:2});
     const board=std('#22344a',{roughness:.7}),cloth=std('#ffffff',{map:coverT,roughness:.66});
     const leftM=std('#ffffff',{map:pageT(0),roughness:.9}),rightM=std('#ffffff',{map:pageT(1),roughness:.9});
+    // the left page is the underside of the block that turns over: its print is turned with it
+    leftM.map.center.set(.5,.5);leftM.map.rotation=Math.PI;
     const dict=new THREE.Group();dict.position.set(.118,DF+.0004,-.232);dict.rotation.y=-.035;
     const lift=new THREE.Group();dict.add(lift);
     // the back cover and the right-hand pages stay put
@@ -3640,7 +3642,7 @@ export async function createStudy(canvas, opt = {}) {
   }
   // the board it stands on, with a brass plate
   put(RB(0.4, 0.02, 0.28, 0.004), std('#f0ece2', { roughness: 0.7 }), mdl, 0, 0.01, 0);
-  put(new THREE.PlaneGeometry(0.16, 0.012), std('#ffffff', { map: plaqueTex('Beit Chabad Central · 5739'), metalness: 0.7, roughness: 0.4 }), mdl, 0, 0.011, 0.1405);
+  put(new THREE.PlaneGeometry(0.16, 0.012), std('#ffffff', { map: plaqueTex('Beit Chabad Central · 5762'), metalness: 0.7, roughness: 0.4 }), mdl, 0, 0.011, 0.1405);
   addObject('building', mdl, { dir: [-0.3, 0.3, 1], size: 0.36 });
 
   // acrylic case: 100 Tanyas on the map of Brazil
