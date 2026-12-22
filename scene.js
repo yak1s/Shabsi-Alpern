@@ -1388,8 +1388,7 @@ function pocketLuachTex() {
     g.font = `500 21px ${SANS}`; g.fillText('2025 · 2026', w / 2, 250);
     g.globalAlpha = 0.85; g.fillRect(w / 2 - 70, 274, 140, 2); g.globalAlpha = 1;
     g.font = `500 15px ${SANS}`; ['English · עברית', 'Shabbat · Yom Tov'].forEach((t, i) => g.fillText(t, w / 2, 304 + i * 22));
-    g.strokeStyle = '#fff6ea'; g.lineWidth = 2.5; g.beginPath(); g.arc(w / 2, h - 82, 18, 0, TAU); g.stroke();
-    g.fillRect(w / 2 - 1.5, h - 94, 3, 24); g.fillRect(w / 2 - 9, h - 88, 18, 3);
+    drawGables(g, w / 2, h - 58, 84, '#fff6ea', 2.5);
   }, { scale: 2 });
 }
 
@@ -2065,8 +2064,8 @@ export async function createStudy(canvas, opt = {}) {
     }
   }
   for(const y of [.705,.718,.732])put(RB(2.289,.006,.852,.002),y===.718?M.oldBrass:M.honey,desk,DX,y,-1.05);
-  // Named drawers open. The last deep front is part of the desk.
-  const DRAWER_NAMES = { 'drawer-l1': 'Personal', 'drawer-r2': 'Letters', 'drawer-r1': 'Tanya 5744', 'drawer-l2': 'Post', 'drawer-l3': 'School' };
+  // All six open.
+  const DRAWER_NAMES = { 'drawer-l1': 'Personal', 'drawer-r2': 'Letters', 'drawer-r1': 'Tanya 5744', 'drawer-l2': 'Post', 'drawer-l3': 'Português', 'drawer-r3': 'Calendar' };
   const felt = std('#ffffff', { map: noiseTex('#22372b', 44, 0.06, 256), roughness: 1 });
   const chromePull = M.chrome;
   for (const sx of [-1, 1]) {
@@ -2089,7 +2088,6 @@ export async function createStudy(canvas, opt = {}) {
       put(RB(0.449, 0.18, 0.022, 0.006), M.honey2, fr, 0, 0, 0);
       const pull = put(CY(0.006, 0.006, 0.12, 16), chromePull, fr, 0, 0.04, 0.022); pull.rotation.z = Math.PI / 2;
       for (const ex of [-0.055, 0.055]) { const post = put(CY(0.005, 0.005, 0.02, 10), chromePull, fr, ex, 0.04, 0.014); post.rotation.x = Math.PI / 2; }
-      if (!DRAWER_NAMES[id]) continue;
       put(B(0.078, 0.032, 0.003), M.chrome, fr, 0, -0.03, 0.0125);
       put(new THREE.PlaneGeometry(0.068, 0.024), std('#ffffff', { map: labelTex(DRAWER_NAMES[id]), roughness: 0.85 }), fr, 0, -0.03, 0.0142);
       const inner = new THREE.Group(); dg.add(inner);
@@ -2157,6 +2155,38 @@ export async function createStudy(canvas, opt = {}) {
     block(-.535, .145, -2.38, -1.7);
   }
 
+  // ---------- cabinets with doors ----------
+  // A cupboard is registered like a desk drawer: a click opens it, shutting any other, and brings the view round
+  // to look inside. What it holds is drawn only while it is open.
+  const openParts = [], drawerOf = {};
+  function cabinet(parent, mat, x0, x1, y0, y1, z0, z1, dividers) {
+    const t = .018, w = x1 - x0, h = y1 - y0, d = z1 - z0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
+    for (const y of [y0 + t / 2, y1 - t / 2]) put(B(w, t, d), mat, parent, cx, y, cz);
+    for (const x of [x0 + t / 2, x1 - t / 2, ...dividers]) put(B(t, h, d), mat, parent, x, cy, cz);
+    put(B(w, h, t), mat, parent, cx, cy, z0 + t / 2);
+  }
+  // one or two hinged leaves over the opening x0–x1, y0–y1, their fronts at z; returns the group for the contents
+  function cupboard(parent, id, name, x0, x1, y0, y1, z, mat, pair, handle, right) {
+    const t = .02, h = y1 - y0, doors = new THREE.Group(); parent.add(doors);
+    const leaves = (pair ? [[x0, (x0 + x1) / 2, 1], [(x0 + x1) / 2, x1, -1]] : [[x0, x1, right ? -1 : 1]]).map(([a, b, s]) => {
+      const w = b - a, pv = new THREE.Group(); pv.position.set(s > 0 ? a : b, (y0 + y1) / 2, z - t); doors.add(pv);
+      put(RB(w - .005, h, t, .004), mat[0], pv, s * w / 2, 0, t / 2);
+      put(RB(w - .1, h - .1, .008, .003), mat[1], pv, s * w / 2, 0, t + .003);
+      handle(pv, s * (w - .032), t);
+      for (const y of [-h / 2 + .07, h / 2 - .07]) put(CY(.0045, .0045, .045, 12), M.oldBrass, pv, s * .002, y, t + .001);
+      return [pv, s];
+    });
+    const inner = new THREE.Group(); parent.add(inner);
+    drawers[id] = { inner, k: 0, open: false, name, apply: k => { for (const [pv, s] of leaves) pv.rotation.y = -s * k * 1.85; },
+      view: () => {
+        parent.updateWorldMatrix(true, false);
+        const target = parent.localToWorld(new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, z - .16)), n = new THREE.Vector3(0, 0, 1).applyQuaternion(parent.getWorldQuaternion(new THREE.Quaternion()));
+        return { pos: target.clone().addScaledVector(n, camera.aspect < .8 ? 1.25 : 1.05).add(new THREE.Vector3(0, .34, 0)), target };
+      } };
+    toggles[id] = direct => toggleDrawer(id, undefined, direct);
+    openParts.push([id, doors]);
+    return inner;
+  }
   // banker's lamp
   const lamp = new THREE.Group(); lamp.position.set(-.477, DESK, -1.29); lamp.rotation.y = 0; desk.add(lamp);
   put(CY(0.075, 0.085, 0.022, 40), M.oldBrass, lamp, 0, 0.011, 0);
@@ -2401,7 +2431,7 @@ export async function createStudy(canvas, opt = {}) {
 
   // ---------- what is kept in the drawers ----------
   let biteBar;
-  const DF = -0.0755, drawerOf = {};
+  const DF = -0.0755;
   const flat = (geo, mat, parent, x, y, z) => { const m = put(geo, mat, parent, x, y, z); m.rotation.x = -Math.PI / 2; return m; };
   function inDrawer(did, id, g, o = {}) { drawers[did].inner.add(g); drawerOf[id] = did; addObject(id, g, { dir: o.dir || [0, 1, 0.45], size: o.size || 0.26 }); }
   const sleeveM = new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.16, roughness: 0.12, clearcoat: 1, depthWrite: false });
@@ -2419,7 +2449,7 @@ export async function createStudy(canvas, opt = {}) {
     put(CY(0.006, 0.0075, 0.09, 16), std('#2b1a12', { roughness: 0.4 }), mag, 0, 0, 0.083).rotation.x = Math.PI / 2;
   }
   {
-    // Personal, too: a Portuguese dictionary (a reconstruction). When the Alperns came to Brazil he spoke no
+    // Português: a dictionary (a reconstruction). When the Alperns came to Brazil he spoke no
     // Portuguese, so he bought the daily papers and read them with a dictionary beside him; strips of newsprint
     // still keep his places. Picked up, it falls open at the B's: banana is ringed in pencil, and água is written
     // at the foot of the facing page. For his first weeks they were the only two words he knew.
@@ -2476,7 +2506,7 @@ export async function createStudy(canvas, opt = {}) {
     const leftM=std('#ffffff',{map:pageT(0),roughness:.9}),rightM=std('#ffffff',{map:pageT(1),roughness:.9});
     // the left page is the underside of the block that turns over: its print is turned with it
     leftM.map.center.set(.5,.5);leftM.map.rotation=Math.PI;
-    const dict=new THREE.Group();dict.position.set(.118,DF+.0004,-.232);dict.rotation.y=-.035;
+    const dict=new THREE.Group();dict.position.set(.03,DF+.0004,-.17);dict.rotation.y=-.035;
     const lift=new THREE.Group();dict.add(lift);
     // the back cover and the right-hand pages stay put
     put(RB(W+.004,BT,H+.006,.0009),board,lift,.002,BT/2,0);
@@ -2492,7 +2522,7 @@ export async function createStudy(canvas, opt = {}) {
       const nt=newsTex(seed);nt.repeat.set(.16,.11);nt.offset.set(.38+seed*.04,.42);
       put(B(.014,.0006,len),std('#ffffff',{map:nt,roughness:.85}),lift,x,T/2+.0004,-H/2-len/2+.006).rotation.y=seed===5?.05:-.07;
     }
-    inDrawer('drawer-l1','dictionary',dict,{size:.3});
+    inDrawer('drawer-l3','dictionary',dict,{size:.3});
     onFocus('dictionary',k=>{
       lift.position.set(-.012*k,.05*k,.006*k);lift.rotation.x=.33*k;
       hinge.rotation.z=Math.PI*.94*Math.min(1,Math.max(0,(k-.12)/.88));sp.rotation.z=hinge.rotation.z/2;
@@ -2591,14 +2621,6 @@ export async function createStudy(canvas, opt = {}) {
   put(B(0.17, 0.002, 0.022), std('#ffffff', { map: rulerTex(), roughness: 0.5 }), pens, 0, 0.0135, 0.02);
   onFocus('letters', k => { envLift.position.y = k * 0.03; envLift.rotation.x = k * 0.5; });
   }
-  {
-    // School: the bell from the gate where he greeted four hundred pupils every morning, laid on its side
-    const g = new THREE.Group(); g.position.set(.09, DF + .0525, -.17);
-    const lay = new THREE.Group(); lay.rotation.z = Math.PI / 2 + .2; g.add(lay);
-    const { swing, clap } = keep.schoolBell(lay);
-    inDrawer('drawer-l3', 'bell', g, { size: .3 });
-    onFocus('bell', k => { const s = Math.sin(k * TAU * 2) * (1 - k); g.position.y = DF + .0525 + .03 * k; swing.rotation.x = .22 * s; clap.rotation.x = -.4 * s; });
-  }
   // ---------- the wall of letters, the console and the pictures ----------
   await step(0.5, 'Hanging the letters');
   for (const g of [leftW, rightW, frontW, backW]) g.userData.dirFrame = true;
@@ -2692,26 +2714,26 @@ export async function createStudy(canvas, opt = {}) {
     const con = new THREE.Group(); con.position.set(LU(-1.94), 0, 0); leftW.add(con);
     const CL = 2.02, CDp = 0.42, CHt = 0.78;
     put(RB(CL, 0.035, CDp + 0.012, 0.008), M.honey, con, 0, CHt - 0.0175, CDp / 2 + 0.006);
-    put(B(CL - .02, CHt - .115, CDp - .009), M.honey, con, 0, (CHt + .045) / 2, (CDp - .001) / 2);
     put(RB(CL - 0.08, 0.08, CDp - 0.07, 0.004), std('#3a281a', { roughness: 0.6 }), con, 0, 0.04, CDp / 2 - 0.03);
-    // three bays of panelled fronts. What it holds is out on top, where it can be seen.
-    for (let i = 0; i < 3; i++) {
-      const bx = -CL / 2 + CL / 6 + i * CL / 3, bw = CL / 3 - 0.018, z = CDp;
-      put(RB(bw, .13, .02, .004), M.honey2, con, bx, CHt - .11, z);
-      put(RB(bw, .5, .02, .004), M.honey2, con, bx, .345, z);
-      put(RB(bw - .08, .42, .008, .003), M.honey, con, bx, .345, z + .014);
-      for (const [px, py, vert] of [[bx, CHt - .11, 0], [bx + (i === 2 ? -1 : 1) * (bw / 2 - .045), .47, 1]]) {
-        const bar = put(CY(.005, .005, .12, 12), M.chrome, con, px, py, z + .034); if (!vert) bar.rotation.z = Math.PI / 2;
-        for (const e of [-.05, .05]) put(CY(.004, .004, .024, 8), M.chrome, con, px + (vert ? 0 : e), py + (vert ? e : 0), z + .022).rotation.x = Math.PI / 2;
-      }
-    }
-    con.add(tray); tray.position.set(-.36, CHt, .225);
+    cabinet(con, M.honey, -CL / 2 + .01, CL / 2 - .01, .08, CHt - .035, .004, CDp - .005, [-CL / 6, CL / 6]);
+    put(B(CL - .05, .66, .01), M.honey, con, 0, .412, .086); // a flat inner back, in front of the wall pilaster
+    const bar = (leaf, x, t) => { put(CY(.005, .005, .13, 12), M.chrome, leaf, x, .12, t + .03); for (const e of [-.05, .05]) put(CY(.004, .004, .028, 8), M.chrome, leaf, x, .12 + e, t + .016).rotation.x = Math.PI / 2; };
+    const [pressIn, honIn, shoesIn] = ['Press cuttings', 'Honours', 'Pointed shoes'].map((name, i) => {
+      const bx = -CL / 2 + CL / 6 + i * CL / 3, bw = CL / 3 - .012;
+      if (i < 2) put(B(CL / 3 - .03, .016, CDp - .05), M.honey, con, bx, .33, CDp / 2 - .01);
+      return cupboard(con, `con-c${i + 1}`, `Console, ${name.toLowerCase()}`, bx - bw / 2, bx + bw / 2, .09, CHt - .042, CDp + .012, [M.honey2, M.honey], false, bar, i === 2);
+    });
+    pressIn.add(tray); tray.position.set(-CL / 3, .338, .25);
     put(new THREE.PlaneGeometry(.226, .02), std('#ffffff', { map: plaqueTex('Imprensa'), metalness: .6, roughness: .4 }), tray, 0, .0125, .1255);
-    addObject('archive', tray, { dir: [0, .8, 1], size: .34 });
-    const hon = new THREE.Group(); hon.position.set(.1, CHt, .215); con.add(hon);
+    drawerOf.archive = 'con-c1'; addObject('archive', tray, { dir: [0, .62, 1], size: .4 });
+    const hon = new THREE.Group(); hon.position.set(0, .338, .285); honIn.add(hon);
     const honLid = keep.honoursCase(hon);
-    addObject('honours', hon, { dir: [0, .75, 1], size: .36 });
-    onFocus('honours', k => { honLid.rotation.x = -.32 - .12 * k; });
+    drawerOf.honours = 'con-c2'; addObject('honours', hon, { dir: [0, .55, 1], size: .42 });
+    onFocus('honours', k => { honLid.rotation.x = -.32 - .08 * k; });
+    // the pointed shoes from the story of the visitor from Brazil
+    const shoes = new THREE.Group(); shoes.position.set(CL / 3, .098, .251); shoes.scale.setScalar(.85); shoesIn.add(shoes);
+    put(RB(.33, .012, .37, .005), M.walnut, shoes, 0, .0065, .004);
+    keep.pointedShoes(shoes); drawerOf.shoes = 'con-c3'; addObject('shoes', shoes, { dir: [0, .95, 1], size: .48 });
     // at the end by the door, a small silver frame: the photograph of him and a companion from behind, arm in arm
     {
       const knurl = ctex(256, 256, (g, w, h) => {
@@ -2733,7 +2755,7 @@ export async function createStudy(canvas, opt = {}) {
     block(-RW, -RW + 0.44, -3.00, -.89);
   }
 
-  // on the console, the award of the Americas; on his desk, his pocket luach for 5786
+  // on the console, the award of the Americas; in his desk, his pocket luach for 5786
   {
     const aw = new THREE.Group(); aw.position.set(LU(-2.56), 0.78, 0.2); leftW.add(aw);
     const gold = std('#f3be51', { metalness:.79, roughness: 0.22 }), bronze = std('#8a5a32', { metalness: 0.9, roughness: 0.38 });
@@ -2762,13 +2784,13 @@ export async function createStudy(canvas, opt = {}) {
     onFocus('award',k=>aw.rotation.y=-.2*k);
     addObject('award', aw, { dir: [0.12, 0.22, 1], size: 0.3 });
   }
-  const luach = new THREE.Group(); luach.position.set(-.302,DESK+.0012,-1.17);luach.rotation.y=.1;desk.add(luach);
+  const luach = new THREE.Group(); luach.position.set(-.02,DF+.0012,-.17);luach.rotation.y=.06;
   const luachLift = new THREE.Group(); luach.add(luachLift);
   {
     const orange = std('#e8761a', { roughness: 0.55 }), edge = std('#f4efe4', { roughness: 0.9 });
     put(RB(0.088, 0.007, 0.152, 0.0025), [orange, orange, std('#ffffff', { map: pocketLuachTex(), roughness: 0.5 }), orange, edge, orange], luachLift, 0, 0.0035, 0);
   }
-  addObject('luach', luach, { dir: [0.05, 1, 0.55], size: 0.22 });
+  inDrawer('drawer-r3', 'luach', luach, { size: 0.24 });
   onFocus('luach', k => { luachLift.position.y = k * .026; luachLift.rotation.x = k * .31; });
 
   // the wall of letters: three letters of the Rebbe in English and three in Hebrew,
@@ -3113,17 +3135,24 @@ export async function createStudy(canvas, opt = {}) {
   });
 
   await step(0.78, 'Dusting the side table');
-  // Beit Chabad on one table against the right wall: the album, the building, the key and the bottle
+  // Beit Chabad in and on one cabinet against the right wall: the album, the building, the key and the bottle
   // from its first winter, and the hundred Tanyas. Built with its back to WZ, then turned.
   const crG = new THREE.Group(); crG.rotation.y = -Math.PI / 2; crG.position.set(RW + WZ, 0, -1.42 - 1.95); crG.userData.dirFrame = true; room.add(crG);
   block(RW - .54, RW, -2.1, -.42);
-  keep.openTable(crG, 1.27, 2.95, WZ + .012, WZ + .52, .8);
+  put(RB(1.72, .035, .53, .008), M.maple, crG, 2.11, .7825, WZ + .267);
+  put(RB(1.6, .07, .42, .004), M.mapleEdge, crG, 2.11, .035, WZ + .235);
+  cabinet(crG, M.maple, 1.27, 2.95, .07, .765, WZ + .012, WZ + .49, [2.11]);
+  const knob = (leaf, x, t) => { put(CY(.004, .004, .016, 12), M.oldBrass, leaf, x, .1, t + .008).rotation.x = Math.PI / 2; put(new THREE.SphereGeometry(.012, 18, 12), M.oldBrass, leaf, x, .1, t + .022); };
+  const [albumIn, drinkIn] = [[1.276, 2.107, 'the Beit Chabad album'], [2.113, 2.944, 'the bottle and cup']].map(([a, b, name], i) => {
+    put(B(.81, .016, .45), M.maple, crG, (a + b) / 2, .3, WZ + .245);
+    return cupboard(crG, `crd-${i + 1}`, `Side cabinet, ${name}`, a, b, .078, .758, WZ + .512, [M.maple, M.mapleEdge], true, knob);
+  });
   const TOP = 0.8;
 
   // the bottle the Rebbe gave him when the first house opened, with a kiddush cup, and that house's key
-  const lchaim = new THREE.Group(); lchaim.position.set(2.27, TOP, WZ + .2); lchaim.rotation.y = -.08; crG.add(lchaim);
-  keep.mashke(lchaim); addObject('blessings', lchaim, { dir: [-.12, .32, 1], size: .34 });
-  const keyG = new THREE.Group(); keyG.position.set(2.17, TOP, WZ + .425); crG.add(keyG);
+  const lchaim = new THREE.Group(); lchaim.position.set(2.53, .308, WZ + .28); drinkIn.add(lchaim);
+  keep.mashke(lchaim); drawerOf.blessings = 'crd-2'; addObject('blessings', lchaim, { dir: [-.08, .3, 1], size: .4 });
+  const keyG = new THREE.Group(); keyG.position.set(2.13, TOP, WZ + .3); crG.add(keyG);
   const theKey = keep.houseKey(keyG); addObject('key', keyG, { dir: [-.1, 1, .7], size: .19 });
   onFocus('key', k => { theKey.position.y = .0135 + .02 * k; theKey.rotation.x = -.3 * k; });
 
@@ -3140,14 +3169,14 @@ export async function createStudy(canvas, opt = {}) {
     put(RB(W, 0.008, D, 0.003), coverMats, hinge, W / 2, 0, 0);
     return { g, hinge };
   }
-  const al2 = closedAlbum(crG, 1.475, TOP, WZ + 0.31, 0, '#1d2b4a', 'Beit Chabad', 'Central · São Paulo', 63, false, { file: 'beit-chabad-central.jpg', x: 330, y: 238, w: 230, h: 290 });
-  addObject('album-2', al2.g, { dir: [-0.15, 1, 0.75] });
+  const al2 = closedAlbum(albumIn, 1.7, .308, WZ + 0.31, 0, '#1d2b4a', 'Beit Chabad', 'Central · São Paulo', 63, false, { file: 'beit-chabad-central.jpg', x: 330, y: 238, w: 230, h: 290 });
+  drawerOf['album-2'] = 'crd-1'; addObject('album-2', al2.g, { dir: [0, .6, 1], size: .4 });
   onFocus('album-2', k => { al2.hinge.rotation.z = k * 1.46; });
 
   // architectural model of Beit Chabad Central, the São Paulo building modelled on 770 Eastern Parkway:
   // dark brick, white quoined surrounds to the windows, three front gables with stone coping and finials,
   // a wooden oriel over the stone-hooded door, and an iron railing along the front
-  const mdl = new THREE.Group(); mdl.position.set(1.885, TOP, WZ + 0.185); mdl.rotation.y = -0.08; crG.add(mdl);
+  const mdl = new THREE.Group(); mdl.position.set(1.68, TOP, WZ + 0.185); mdl.rotation.y = -0.08; crG.add(mdl);
   {
     const FW = 0.26, FH = 0.24, D = 0.17, Y0 = 0.02, ZF = 0.05;
     const CH = 8, BL = 22;   // brick course and length, in canvas pixels
@@ -3304,7 +3333,7 @@ export async function createStudy(canvas, opt = {}) {
   addObject('building', mdl, { dir: [-0.3, 0.3, 1], size: 0.36 });
 
   // acrylic case: 100 Tanyas on the map of Brazil
-  const tc = new THREE.Group(); tc.position.set(2.685, TOP, WZ + 0.2); tc.rotation.y = -0.14; crG.add(tc);
+  const tc = new THREE.Group(); tc.position.set(2.62, TOP, WZ + 0.2); tc.rotation.y = -0.14; crG.add(tc);
   put(RB(0.42, 0.03, 0.12, 0.004), M.walnut, tc, 0, 0.015, 0);
   put(new THREE.PlaneGeometry(0.22, 0.022), std('#ffffff', { map: plaqueTex('100 Tanyas · 33 days · 5744'), metalness: 0.7, roughness: 0.4 }), tc, 0, 0.015, 0.0605);
   const acr = new THREE.Mesh(B(0.4, 0.42, 0.1), new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.1, roughness: 0.02, clearcoat: 1, depthWrite: false }));
@@ -3411,10 +3440,19 @@ export async function createStudy(canvas, opt = {}) {
     return f;
   }
 
-  // facing his desk, under the Rebbe's photograph: a light table for the children's things
+  // facing his desk, under the Rebbe's photograph: a cabinet for the children's things
   const cab = new THREE.Group(); cab.position.set(FU(0), 0, 0); frontW.add(cab);
   const CW = 1.16, CD = .4;
-  keep.openTable(cab, -CW / 2, CW / 2, .012, CD, FT);
+  put(RB(CW + .04, .035, CD + .03, .008), M.maple, cab, 0, FT - .0175, CD / 2 + .015);
+  put(RB(CW - .08, .07, CD - .07, .004), M.mapleEdge, cab, 0, .035, CD / 2 - .02);
+  cabinet(cab, M.maple, -CW / 2, CW / 2, .07, FT - .035, .012, CD - .02, []);
+  put(B(CW - .036, .016, CD - .05), M.maple, cab, 0, .4, CD / 2 - .015);
+  const schoolIn = cupboard(cab, 'cab-1', 'Front cabinet, the school bell', -CW / 2 + .006, CW / 2 - .006, .078, FT - .042, CD + .002, [M.maple, M.mapleEdge], true, knob);
+  // the bell for the school gate, where he greeted four hundred pupils every morning
+  const bell = new THREE.Group(); bell.position.set(0, .408, .23); schoolIn.add(bell);
+  const { swing, clap } = keep.schoolBell(bell);
+  drawerOf.bell = 'cab-1'; addObject('bell', bell, { dir: [-.12, .32, 1], size: .32 });
+  onFocus('bell', k => { const s = Math.sin(k * TAU * 2) * (1 - k); swing.rotation.z = .26 * s; clap.rotation.z = -.45 * s; });
   block(-CW / 2 - 0.02, CW / 2 + 0.02, FZ - CD - 0.04, FZ);
   // a potted plant at the other end of the table
   {
@@ -3522,11 +3560,6 @@ export async function createStudy(canvas, opt = {}) {
     put(new THREE.SphereGeometry(.011,16,10),M.oldBrass,coat,.11*sign,1.745,0);
   }
   for(const y of [.037,.058,.18,1.586,1.63,1.873])put(CY(.022,.023,.008,24),M.oldBrass,coat,0,y,0);
-  // on the floor beside it, the pointed shoes from the story of the visitor from Brazil
-  const shoes = new THREE.Group(); shoes.position.set(-RW + .27, 0, 1.57); shoes.rotation.y = Math.PI / 2 - .22; room.add(shoes);
-  put(RB(.33, .012, .37, .005), M.walnut, shoes, 0, .0065, .004);
-  keep.pointedShoes(shoes); addObject('shoes', shoes, { dir: [1, 1.05, .25], size: .42 });
-  block(-RW, -RW + .5, 1.38, 1.78);
   // his portrait on the wall by the door, lit
   const portraitFrame=wallPhoto('portrait', leftW, LU(0.98), 2.12, 0.58, 0.68, 0.4, 0.47, { moldMat: moldM, mold: 0.045, fillet: true });
   {
@@ -3593,7 +3626,7 @@ export async function createStudy(canvas, opt = {}) {
     return g;
   }
   // The places to sit, each approached from the open side of the group.
-  for (const [id,x,z,angle,width,n] of [['sit-north',1.264,.926,.95,.976,1],['sit-sofa',1.936,2.815,0,1.85,2]]) {
+  for (const [id,x,z,angle,width,n] of [['sit-north',1.264,.926,.95,.976,1],['sit-sofa',1.936,2.815,0,1.85,2],['sit-south',1.29,4.364,-.94,.976,1]]) {
     const piece=seat(x,z,-Math.PI/2+angle,width,n);
     addObject(id,piece,{noView:true,noProxy:true});
     const radius=n===2?.935:.667;
@@ -3660,6 +3693,7 @@ export async function createStudy(canvas, opt = {}) {
     torahGlass.color.copy(glassM.color);glassM2.color.copy(glassM.color);
     beamMat.uniforms.intensity.value=.012*(1-k);
     dust.material.opacity=.38-.34*k;
+    edges.material.opacity=.35-.31*k; // the outline of the Tanya case is unlit, so it is dimmed by hand
     scene.environmentIntensity=GIMODE?envDay*envAt(k)/envAt(envCapK):envDay*(1.19-.9*k)+.025*lampK;
     if(GIMODE)GI.uniforms.giMix.value=k;
     bounce.intensity=.11-.09*k;fill.intensity=.21-.19*k;
@@ -3677,6 +3711,8 @@ export async function createStudy(canvas, opt = {}) {
   toggles.switch = () => { eveOn = !eveOn; rocker.rotation.x = eveOn ? 0.16 : -0.16; sfx('click'); };
   rocker.rotation.x = -0.16;
 
+  // every door answers to its own name when clicked
+  for (const [id, part] of openParts) addObject(id, part, { noView: true, noProxy: true });
   // ---------- photographs, when supplied ----------
   const loader = new THREE.TextureLoader();
   function fitPhoto(mesh, file, aspect, crop) {
@@ -3825,7 +3861,7 @@ export async function createStudy(canvas, opt = {}) {
     const dist = Math.max(0.32, hh / (tf * availH), hw / (tf * a * availW));
     // something kept in a drawer is framed where it will be once the drawer is open
     let target;
-    const dd = drawerOf[id] && drawers[drawerOf[id]];
+    const box = drawers[drawerOf[id]], dd = box?.g && box; // a cupboard's contents stay where they are
     if (dd) {
       const z0 = dd.g.position.z; dd.g.position.z = -0.711 + 0.33; dd.g.updateMatrixWorld(true);
       target = v.root.localToWorld(v.local.clone()); dd.g.position.z = z0; dd.g.updateMatrixWorld(true);
@@ -3838,7 +3874,6 @@ export async function createStudy(canvas, opt = {}) {
     if(id==='wedding'||id==='yael'){pos.z=Math.max(-2.07,pos.z)}
     if(id==='photo-suriname')pos.x=Math.min(1.52,pos.x);
     if(id==='family')pos.set(.19,1.338,-1.885);
-    if(id==='album-2')pos.set(1.446,1.337,-1.89);
     if(id==='memory')pos.set(.12,1.32,4.225);
     if(id==='photo-suriname')pos.z=-1.68;
     if(id==='felicidade')pos.set(.332,1.353,4.322);
@@ -4018,6 +4053,7 @@ export async function createStudy(canvas, opt = {}) {
     gallery:{pos:[.67,1.58,-.623],target:[2.31,1.28,-1.425]},
     'sit-north':{pos:[1.245,1.145,.954],target:[1.01,1.05,3.5]},
     'sit-sofa':{pos:[1.85,1.17,2.43],target:[-.7,1.12,1.93]},
+    'sit-south':{pos:[1.256,1.145,4.31],target:[1.06,1.05,1.24]},
     overview: null,
     wide:{pos:[-.32,1.49,3.55],target:[-.1,1.23,-1.42]},
     desk: { pos: [-.16, 1.53, -.08], target: [-.18, .81, -1.12] },
@@ -4306,6 +4342,7 @@ export async function createStudy(canvas, opt = {}) {
   const pickAt = (x, y) => rayHit(x, y).id;
   // a drawer is looked into from his side of the desk
   function drawerView(d) {
+    if (d.view) return d.view();
     const c = d.g.parent.localToWorld(new THREE.Vector3(d.px, d.dy - 0.03, -0.711 + 0.33 - 0.13));
     const dir = new THREE.Vector3(0, 1, 0.55).normalize().applyQuaternion(desk.quaternion);
     return { pos: c.clone().addScaledVector(dir, camera.aspect<.72?.585:.52), target: c };
@@ -4551,7 +4588,7 @@ export async function createStudy(canvas, opt = {}) {
       if (d.k === dt2) continue;
       d.k += (dt2 - d.k) * (reduced?1:Math.min(.62,rawDt*8.6)); if (Math.abs(dt2 - d.k) < 0.001) d.k = dt2;
       if(d.inner)d.inner.visible=d.k>0;
-      d.g.position.z = -0.711 + ease(d.k) * 0.33;
+      if (d.apply) d.apply(ease(d.k)); else d.g.position.z = -0.711 + ease(d.k) * 0.33;
       moving = true;
     }
     const et = eveOn ? 1 : 0;
@@ -4636,7 +4673,7 @@ export async function createStudy(canvas, opt = {}) {
     grad.addColorStop(0,'#291606ba');grad.addColorStop(.67,'#25150aa0');grad.addColorStop(1,'#311a0d00');g.fillStyle=grad;g.fillRect(0,0,128,128);
     const mat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false});
     // Contact shadows follow the feet even when ambient occlusion is unavailable.
-    for(const [x,z,angle,w] of [[1.264,.926,.95,.976],[1.936,2.815,0,1.85]]){
+    for(const [x,z,angle,w] of [[1.264,.926,.95,.976],[1.936,2.815,0,1.85],[1.29,4.364,-.94,.976]]){
       const a=angle-Math.PI/2;
       for(const sign of [-1,1])for(const end of [-1,1]){
         const dx=sign*(w/2-.06),dz=end*.39;
@@ -4813,7 +4850,7 @@ export async function createStudy(canvas, opt = {}) {
           barmitzvah:[.916,side==='bottom'?1.043:.94,-1.795],
           map:[1.27,1.675,3.10],esther:[1.1,1.665,2.75],
           emblem:[-.87,1.61,.087],letters:[.782,1.18,-1.99],gemara:[.205,1.43,-2.03],
-          building:[1.32,1.34,-1.43],tanyas:[1.32,1.34,-.8],
+          building:[1.32,1.34,-1.63],tanyas:[1.32,1.34,-.8],
           antarctica:[1.407,1.24,-2.29],felicidade:[.319,1.355,4.307]
         }[id];
         if(station){

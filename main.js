@@ -26,7 +26,7 @@ for(const [k,title,meta,body] of [
 ['bk-hag','A Haggadah from his father’s shul','Top shelf',['His father, Rabbi Menachem Mendel Alperin, was rabbi of Chevra Shas in Crown Heights for more than twenty years. In the shul’s box of worn-out books, young Shabsi found a Haggadah called *Tzuf Amarim*, with an approbation by the Rebbe’s father.','He later gave it to the Rebbe. The book on the shelf is a reconstruction.']],
 ['bk-hayom','When one plows and sows','Top shelf · Hayom Yom',['His father once asked the Rebbe how to encourage a modern congregant. The Rebbe answered at once with a line from *Hayom Yom*, the calendar of short Chassidic teachings: “When one plows and sows, it grows.”','Rabbi Alpern explains it this way: to receive G-d’s blessings, one must make a vessel for them. Beit Chabad has published *Hayom Yom* in Portuguese adaptations.']]
 ])C.shelfItems[k]={title,meta,body};
-Object.assign(C.objects,{clock:'The clock · São Paulo time',dictionary:'Portuguese dictionary',glasses:'Reading glasses · A blessing from the Rebbe','sit-north' :'Sit in the armchair by the desk','sit-sofa':'Sit on the sofa',emblem:'The windows · a farewell at 770',elite:'Elite milk chocolate'});
+Object.assign(C.objects,{clock:'The clock · São Paulo time',dictionary:'Portuguese dictionary',glasses:'Reading glasses · A blessing from the Rebbe','sit-north' :'Sit in the armchair by the desk','sit-sofa':'Sit on the sofa','sit-south':'Sit in the far armchair',emblem:'The windows · a farewell at 770',elite:'Elite milk chocolate'});
 const TITLES = {
   barmitzvah: 'the Bar Mitzvah letter', chana: 'the letters from Rebbetzin Chana', corner: 'the torn corner of a letter', dollars: 'the hundred dollars', cousin: 'the letter from East Germany', ticket: 'the air ticket',
   gemara: 'the open Gemara', key: 'the key to the first house', bell: 'the school bell', shoes: 'the pointed shoes', honours: 'his honours',
@@ -246,7 +246,7 @@ function bagText(){
  if(!b&&!a)return 'Your bag is empty.';
  return 'In your bag: '+[b?b+(b>1?' bunches':' bunch')+' of bananas':'',a?a+(a>1?' bottles':' bottle')+' of water':''].filter(Boolean).join(' and ')+'.';
 }
-OBJ.dictionary={render:()=>`<p class="meta">In the top left drawer · Brazil, 1961</p><h2>Banana and água</h2>
+OBJ.dictionary={render:()=>`<p class="meta">In the bottom left drawer · Brazil, 1961</p><h2>Banana and água</h2>
 <p>When the Alperns arrived in Brazil, Rabbi Alpern did not speak Portuguese. He learned it from the newspapers: every day he bought the daily papers and read them with a dictionary beside him.</p>
 <p>At first he knew just two words, <em>banana</em> and <em>água</em>, water. So for a while, bananas and water were what he bought.</p>
 <div class="market"><p><b>Go shopping with his two words</b></p><div class="market-items">${MARKET.map(([en,pt])=>`<button type="button" class="btn small" data-buy="${pt}">${en}</button>`).join('')}</div>
@@ -860,7 +860,7 @@ async function boot() {
 }
 
 // ---------- moving around: places and the way back ----------
-const PLACE_NAMES = { overview: 'Overview', desk:'Desk',chair:'His chair',letters:'Letters',windows:'Windows',sofa:'Sofa',shelves:'Bookcase',front:'Front wall',gallery:'Side table',corner:'Corner',door:'Door',wide:'Whole room' };
+const PLACE_NAMES = { overview: 'Overview', desk:'Desk',chair:'His chair',letters:'Letters',windows:'Windows',sofa:'Sofa',shelves:'Bookcase',front:'Front wall',gallery:'Side cabinet',corner:'Corner',door:'Door',wide:'Whole room' };
 const nav3d = document.createElement('nav');
 nav3d.className = 'nav3d'; nav3d.setAttribute('aria-label', 'Move around the study'); nav3d.hidden = true;
 nav3d.innerHTML = `<button type="button" class="n-back" disabled aria-label="Back">← Back</button><div class="n-places">${Object.entries(PLACE_NAMES).map(([k, t]) => `<button type="button" data-place="${k}">${esc(t)}</button>`).join('')}</div><button class="where" aria-label="All places" aria-expanded="false"><svg><use href="#compass"/></svg><span>Places</span></button>`;
@@ -869,7 +869,7 @@ const finder=document.createElement('section');
 finder.className='finder';finder.hidden=true;
 finder.innerHTML='<div class="finder-head"><strong>Explore the study</strong><button aria-label="Close places">×</button></div>'+
   '<div class="places-grid">'+Object.entries(PLACE_NAMES).map(([k,t])=>'<a href="#place-'+k+'">'+esc(t)+'</a>').join('')+'<a href="#collection">Objects</a></div>'+
-  '<div class="sit-row"><a href="#place-sit-north">Armchair</a><a href="#place-sit-sofa">Sit on sofa</a></div>';
+  '<div class="sit-row"><a href="#place-sit-north">Near armchair</a><a href="#place-sit-sofa">Sit on sofa</a><a href="#place-sit-south">Far armchair</a></div>';
 document.body.append(finder);
 function closePlaces(){finder.hidden=true;$('.where',nav3d)?.setAttribute('aria-expanded','false')}
 finder.addEventListener('click',e=>{if(e.target.closest('a,button'))closePlaces()});
@@ -878,10 +878,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!finder.hidden){closePlaces(
 
 function updNav(st) {
  const list={
-  'drawer-l1':['barmitzvah','dictionary'],'drawer-l2':['letters','ticket'],'drawer-l3':['bell'],'drawer-r1':['dollars','cousin'],'drawer-r2':['chana','corner','elite']
+  'drawer-l1':['barmitzvah'],'drawer-l2':['letters','ticket'],'drawer-l3':['dictionary'],'cab-1':['bell'],'drawer-r3':['luach'],'con-c1':['archive'],'con-c2':['honours'],'con-c3':['shoes'],'crd-1':['album-2'],'crd-2':['blessings'],'drawer-r1':['dollars','cousin'],'drawer-r2':['chana','corner','elite']
  }[st.drawer]||[];
  const link=$('.inside');link.hidden=!list.length;
- const titles={barmitzvah:'Bar Mitzvah letter',dictionary:'Dictionary',letters:'Airmail',ticket:'Air ticket',bell:'School bell',dollars:'The dollars',cousin:'East Germany',chana:'Letters',corner:'Torn corner'};
+ const titles={barmitzvah:'Bar Mitzvah letter',dictionary:'Dictionary',letters:'Airmail',ticket:'Air ticket',bell:'School bell',luach:'Pocket luach',archive:'Press cuttings',honours:'His honours',shoes:'The shoes','album-2':'Beit Chabad album',blessings:'Bottle & cup',dollars:'The dollars',cousin:'East Germany',chana:'Letters',corner:'Torn corner'};
  link.innerHTML=list.map(k=>k==='elite'?'<button data-sweet>Elite chocolate</button>':`<a href="#${k}">${esc(titles[k]||C.objects[k])}</a>`).join('');
  if(list.includes('elite'))$('[data-sweet]',link).onclick=()=>study.operate('elite');
   nav3d.hidden = !entered;

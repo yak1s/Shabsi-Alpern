@@ -333,7 +333,7 @@ export const stories = {
     see: ["blessings", "The bottle that came from the Rebbe for the new house"],
   },
   bell: {
-    title: "Four hundred good mornings", meta: "In the bottom left drawer · São Paulo, 1960s",
+    title: "Four hundred good mornings", meta: "At the school gate · São Paulo, 1960s",
     body: ["As principal of the largest religious Jewish day school in São Paulo, Rabbi Alpern stood at the gate every morning and greeted all four hundred pupils with a smile. He wanted them to think of him as an older brother.",
       "One former pupil, now a Torah scholar in Israel, thanked him for making it possible to enjoy learning for the first time."],
     see: ["dictionary", "How he learned Portuguese"],
@@ -857,6 +857,7 @@ export const objects = {
   "drawer-l1": "Drawer · open",
   "drawer-l2": "Drawer · open",
   "drawer-l3": "Drawer · open",
+  "drawer-r3": "Drawer · open", "con-c1": "Cabinet · open", "con-c2": "Cabinet · open", "con-c3": "Cabinet · open", "crd-1": "Cabinet · open", "crd-2": "Cabinet · open", "cab-1": "Cabinet · open",
   "drawer-r1": "Drawer · open",
   "drawer-r2": "Drawer · open",
   barmitzvah: "Letter · his Bar Mitzvah, 1949",

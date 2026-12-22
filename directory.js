@@ -1,14 +1,14 @@
 import {objects,photos} from './content.js';
 const labels={
- 'drawer-l1':'Bar Mitzvah letter and dictionary','drawer-l2':'Airmail and an air ticket','drawer-l3':'The school bell','drawer-r1':'The Rebbe’s dollars','drawer-r2':'Letters and chocolate'
+ 'drawer-l1':'Bar Mitzvah letter','drawer-l2':'Airmail and an air ticket','drawer-l3':'Portuguese dictionary','cab-1':'The school bell','drawer-r3':'Pocket luach','con-c1':'Press cuttings','con-c2':'Honours','con-c3':'Pointed shoes','crd-1':'Beit Chabad album','crd-2':'Bottle and cup','drawer-r1':'The Rebbe’s dollars','drawer-r2':'Letters and chocolate'
 };
 const entries=[
- ['On the desk','gemara glasses luach today videos yael family pushka'],
- ['In the desk drawers','barmitzvah dictionary letters ticket bell chana corner dollars cousin elite'],
- ['On the console','together archive honours award'],
- ['On the side table','album-2 building key blessings tanyas'],
- ['Under the Rebbe’s photograph','felicidade memory'],
- ['Around the room','antarctica albums shoes emblem map rebbe rebbe-photos esther clock'],
+ ['On the desk','gemara glasses today videos yael family pushka'],
+ ['In the desk drawers','barmitzvah dictionary letters ticket luach chana corner dollars cousin elite'],
+ ['On and in the console','together award archive honours shoes'],
+ ['On and in the side cabinet','building key tanyas album-2 blessings'],
+ ['On and in the front cabinet','felicidade memory bell'],
+ ['Around the room','antarctica albums emblem map rebbe rebbe-photos esther clock'],
  ['On the walls','bush-signed card-40 wall-letter-1 wall-letter-2 wall-letter-3 wall-letter-6 decree-2'],
  ['Bookcase','writings']
 ];
@@ -30,7 +30,7 @@ const paths={
  tray:'M3 14L7 6H25L29 14V20H3ZM3 14H12L14 16H18L20 14H29M3 24H29'
 };
 function icon(k){
- const path=paths[k]||paths[/^bk|albums|writings|memory|luach|gemara/.test(k)?'book':/^drawer/.test(k)?'drawer':/archives?/.test(k)?'files':/today/.test(k)?'tray':/felicidade|building/.test(k)?'box':'sheet'];
+ const path=paths[k]||paths[/^bk|albums|writings|memory|luach|gemara/.test(k)?'book':/^(drawer|con-|crd-|cab-)/.test(k)?'drawer':/archives?/.test(k)?'files':/today/.test(k)?'tray':/felicidade|building/.test(k)?'box':'sheet'];
  return '<svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+path+'"/></svg>';
 }
 const custom={elite:'elite.png',pushka:'pushka.jpg',emblem:'mark.png','bk-bencaos':'read/0-001.webp','bk-bcnews':'read/1-01.webp','bk-principio':'read/3-001.webp'};
@@ -47,7 +47,7 @@ export function directory(study,panels,photoLabels){
  return '<h2>Find an object</h2><div class="objects"><input type="search" placeholder="Search the study" aria-label="Search the study">'+groups+
  section('Books and magazines',Object.keys(objects).filter(k=>k.startsWith('bk-')).map(k=>item(k,objects[k])).join(''))+
  section('Framed photographs',Object.entries(photoLabels).filter(([k])=>study?.has(k)).map(([k,t])=>item(k,t)).join(''))+
- (study?section('Desk drawers',study.controls().map(([k,t])=>item(k,labels[k]||t,true)).join(''))+section('Seating',['sit-north','sit-sofa','chair'].map(k=>item(k,objects[k]||'His chair',true)).join('')):'')+'<p hidden>No matching objects</p></div>';
+ (study?section('Drawers and cabinets',study.controls().map(([k,t])=>item(k,labels[k]||t,true)).join(''))+section('Seating',['sit-north','sit-sofa','sit-south','chair'].map(k=>item(k,objects[k]||'His chair',true)).join('')):'')+'<p hidden>No matching objects</p></div>';
 }
 const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 document.addEventListener('input',e=>{

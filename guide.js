@@ -129,7 +129,7 @@ export const guide = [
   },
   {
     "title": "Making time for each student",
-    "era": "The model on the side table",
+    "era": "The model on the side cabinet",
     "date": "Chanukah 5734 · 1973",
     "object": "building",
     "photo": "facade",
@@ -155,7 +155,7 @@ export const guide = [
   },
   {
     "title": "The guest returns",
-    "era": "The photograph above the table",
+    "era": "The photograph above the cabinet",
     "object": "rebbe",
     "date": "Brooklyn · About thirty years later",
     "photo": "rebbe",
