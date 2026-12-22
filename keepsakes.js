@@ -282,5 +282,92 @@ export function keepsakes({ put, RB, CY, B, std, ctex, rng, M, SERIF, SANS, HAND
     return lid;
   }
 
-  return { openTable, mashke, houseKey, schoolBell, pointedShoes, airTicket, tornCorner, cousinsLetter, honoursCase, lathe, flat };
+  // The family's suitcase from the escape to America: rubbed leather, two straps, a paper label.
+  function suitcase(g) {
+    const W = .37, H = .235, D = .125;
+    const hide = ctex(700, 460, (c, w, h) => {
+      const r = rng(1939); c.fillStyle = '#80522c'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 9000; i++) { c.fillStyle = r() < .5 ? `rgba(255,216,160,${r() * .08})` : `rgba(28,12,4,${r() * .12})`; c.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 2); }
+      c.lineCap = 'round'; for (let i = 0; i < 46; i++) { c.strokeStyle = `rgba(${r() < .6 ? '226,184,128' : '40,18,6'},${.1 + r() * .22})`; c.lineWidth = .8 + r() * 1.6; const x = r() * w, y = r() * h, a = r() * TAU, l = 14 + r() * 70; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l * .5 + 5, y + Math.sin(a) * l * .5, x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
+      const v = c.createRadialGradient(w / 2, h / 2, h * .3, w / 2, h / 2, w * .62); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(36,14,4,.5)'); c.fillStyle = v; c.fillRect(0, 0, w, h);
+    });
+    const body = std(new THREE.Color(1.55, 1.5, 1.45), { map: hide, bumpMap: hide, bumpScale: .6, roughness: .58 }), dark = std('#3b2010', { roughness: .5 }), stitch = std('#c9a673', { roughness: .8 });
+    put(RB(W, H, D, .016, 5), body, g, 0, H / 2, 0);
+    put(RB(W + .0025, H + .0025, .005, .002), dark, g, 0, H / 2, .012);                     // the join of lid and case
+    for (const sx of [-1, 1]) for (const sy of [0, 1]) for (const sz of [-1, 1]) put(RB(.042, .042, .02, .009, 3), dark, g, sx * (W / 2 - .0195), sy ? H - .0195 : .0195, sz * (D / 2 - .0085));
+    for (const sx of [-1, 1]) {
+      const x = sx * .098;
+      put(RB(.021, H + .006, D + .006, .004), dark, g, x, H / 2, 0);
+      for (const e of [-.0083, .0083]) for (let i = 0; i < 17; i++) put(B(.0011, .0065, .0006), stitch, g, x + e, .018 + i * .0124, D / 2 + .0032);
+      const b = new THREE.Group(); b.position.set(x, H * .66, D / 2 + .005); g.add(b);       // the buckle
+      for (const [bx, by, w, h] of [[0, .013, .031, .003], [0, -.013, .031, .003], [-.014, 0, .003, .028], [.014, 0, .003, .028]]) put(RB(w, h, .003, .001), M.oldBrass, b, bx, by, 0);
+      put(CY(.0012, .0012, .026, 8), M.oldBrass, b, 0, .001, .0018);
+      put(RB(.026, .02, .004, .0015), M.oldBrass, g, sx * .048, H - .012, D / 2 + .0015); put(RB(.012, .008, .005, .002), M.oldBrass, g, sx * .048, H - .017, D / 2 + .0035);
+      const lug = put(new THREE.TorusGeometry(.007, .0016, 8, 24), M.oldBrass, g, sx * .046, H + .004, .012); lug.rotation.y = Math.PI / 2;
+    }
+    put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-.046, .008, .012], [-.041, .022, .012], [-.022, .03, .012], [.022, .03, .012], [.041, .022, .012], [.046, .008, .012]].map(([x, y, z]) => V3(x, H + y, z))), 40, .0062, 12), dark, g);
+    const label = ctex(520, 360, (c, w, h) => {
+      const r = rng(40); agedPaper(c, w, h, r, '#e6d6b0'); c.strokeStyle = '#8d3a2a'; c.lineWidth = 7; c.strokeRect(16, 16, w - 32, h - 32); c.lineWidth = 2; c.strokeRect(28, 28, w - 56, h - 56);
+      c.fillStyle = '#2b3150'; c.textAlign = 'center'; c.font = `600 66px ${HAND}`; c.fillText('Dokshitz', w / 2, 142); c.font = `600 54px ${HAND}`; c.fillText('America', w / 2, 264);
+      c.strokeStyle = '#8d3a2a'; c.lineWidth = 4; c.beginPath(); c.moveTo(w / 2, 166); c.lineTo(w / 2, 206); c.moveTo(w / 2 - 12, 194); c.lineTo(w / 2, 208); c.lineTo(w / 2 + 12, 194); c.stroke();
+      for (let i = 0; i < 9; i++) { c.fillStyle = 'rgba(110,70,30,.12)'; c.beginPath(); c.ellipse(r() * w, r() * h, 10 + r() * 40, 6 + r() * 20, r() * 3, 0, TAU); c.fill(); }
+    });
+    const tag = put(new THREE.PlaneGeometry(.1, .069), std('#ffffff', { map: label, roughness: .9 }), g, .002, H * .36, D / 2 + .0012); tag.rotation.z = -.05; tag.castShadow = false;
+  }
+
+  // The home film of their Sheva Brachos: its tin, and the reel with the end of the film run out on the shelf.
+  function filmReel(g) {
+    const tinM = std('#aeb2b4', { metalness: .85, roughness: .36 }), R = .086;
+    const tin = new THREE.Group(); tin.position.set(-.028, .0005, -.03); tin.rotation.x = -.17; g.add(tin);
+    const disc = (r, d, mat, z, y = R) => { const m = put(CY(r, r, d, 72), mat, tin, 0, y, z); m.rotation.x = Math.PI / 2; return m; };
+    disc(R, .017, tinM, 0); disc(R + .0016, .009, tinM, .0065);
+    for (const [r, z] of [[R - .004, .0112], [R - .014, .0112]]) put(new THREE.TorusGeometry(r, .0011, 8, 72), tinM, tin, 0, R, z);
+    const label = ctex(560, 560, (c, w, h) => {
+      const r = rng(60); c.beginPath(); c.arc(w / 2, h / 2, w / 2, 0, TAU); c.clip(); agedPaper(c, w, h, r, '#efe4c6');
+      c.strokeStyle = '#27466b'; c.lineWidth = 8; c.beginPath(); c.arc(w / 2, h / 2, w / 2 - 22, 0, TAU); c.stroke(); c.lineWidth = 2; c.beginPath(); c.arc(w / 2, h / 2, w / 2 - 36, 0, TAU); c.stroke();
+      c.fillStyle = '#27466b'; c.textAlign = 'center'; c.font = `700 30px ${SANS}`; c.fillText('HOME MOVIE', w / 2, 128);
+      c.fillStyle = '#2b2a35'; c.font = `600 68px ${HAND}`; c.fillText('Sheva Brachos', w / 2, 262); c.font = `600 50px ${HAND}`; c.fillText('Kislev 5721', w / 2, 338); c.fillText('1960', w / 2, 402);
+    });
+    const face = put(new THREE.CircleGeometry(.064, 64), std('#ffffff', { map: label, roughness: .85 }), tin, 0, R, .0114); face.castShadow = false;
+    const reel = new THREE.Group(); reel.position.set(.062, .0585, .034); reel.rotation.set(-.2, -.22, 0, 'YXZ'); g.add(reel);
+    const spin = new THREE.Group(); reel.add(spin);
+    const flange = new THREE.Shape(); flange.absarc(0, 0, .058, 0, TAU);
+    for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + .5, h = new THREE.Path(); h.absarc(.0325 * Math.cos(a), .0325 * Math.sin(a), .0135, 0, TAU); flange.holes.push(h); }
+    const hub = new THREE.Path(); hub.absarc(0, 0, .0042, 0, TAU); flange.holes.push(hub);
+    const fg = new THREE.ExtrudeGeometry(flange, { depth: .0011, bevelEnabled: true, bevelSize: .0005, bevelThickness: .0004, bevelSegments: 2, curveSegments: 40 });
+    for (const z of [-.0062, .0046]) put(fg, tinM, spin, 0, 0, z);
+    const wound = std('#241c1a', { roughness: .3 });
+    put(CY(.05, .05, .0092, 72), wound, spin).rotation.x = Math.PI / 2;
+    for (const r of [.05, .044, .036, .028]) put(new THREE.TorusGeometry(r, .0004, 6, 72), std('#4a3a33', { roughness: .4 }), spin, 0, 0, .0045);
+    put(CY(.013, .013, .0126, 40), tinM, spin).rotation.x = Math.PI / 2;
+    // the loose end: a ribbon of 8 mm film, holes down one side
+    const strip = ctex(1024, 64, (c, w, h) => { c.fillStyle = '#3a2a22'; c.fillRect(0, 0, w, h); const r = rng(8); for (let x = 4; x < w; x += 32) { c.fillStyle = '#e9dcc0'; c.fillRect(x + 10, 5, 9, 10); const q = 90 + r() * 80; c.fillStyle = `rgb(${q},${q * .82 | 0},${q * .62 | 0})`; c.fillRect(x, 20, 28, 38); } });
+    const path = new THREE.CatmullRomCurve3([[.112, .066, .032], [.117, .03, .034], [.112, .0065, .042], [.085, .001, .06], [.045, .001, .071], [0, .001, .068], [-.03, .005, .076], [-.045, .016, .086]].map(p => V3(...p)));
+    const p = [], uv = [], idx = [], n = 90, side = V3(-.2, 0, .98).normalize();
+    for (let i = 0; i <= n; i++) { const c = path.getPointAt(i / n); for (const s of [-1, 1]) { p.push(c.x + side.x * s * .0042, c.y, c.z + side.z * s * .0042); uv.push(i / n, s > 0 ? 1 : 0); } if (i < n) { const q = i * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } }
+    const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); rg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); rg.setIndex(idx); rg.computeVertexNormals();
+    put(rg, std('#ffffff', { map: strip, roughness: .32, side: THREE.DoubleSide }), g);
+    return spin;
+  }
+
+  // Seventeen kippot, one for each of the Bar Mitzvah in Suriname: a stack of twelve and five laid beside it.
+  function seventeenKippot(g) {
+    const r0 = .078, h0 = .04, R = (r0 * r0 + h0 * h0) / (2 * h0), th = Math.asin(r0 / R);
+    const cap = new THREE.SphereGeometry(R, 60, 16, 0, TAU, 0, th); cap.translate(0, h0 - R, 0);
+    const satin = (bg, trim, seed) => ctex(768, 256, (c, w, h) => {
+      const r = rng(seed); c.fillStyle = bg; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 1600; i++) { c.fillStyle = `rgba(${r() < .5 ? '255,255,255' : '0,0,0'},${r() * .05})`; c.fillRect(r() * w, r() * h, 1.4, 12); }
+      for (let i = 0; i < 6; i++) { c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(i * w / 6 - 1.5, 0, 3, h); c.fillStyle = 'rgba(255,255,255,.2)'; c.fillRect(i * w / 6 + 2, 0, 1.5, h); }
+      c.fillStyle = trim; c.fillRect(0, h - 30, w, 5); for (let x = 0; x < w; x += 16) { c.beginPath(); c.arc(x + 8, h - 14, 4, 0, TAU); c.fill(); }
+    });
+    const mats = [['#f3f0e6', '#c5a04e', 1], ['#1f3b70', '#dfe5ee', 2], ['#6d1f2c', '#e4c57c', 3]].map(([bg, trim, s]) => [std('#ffffff', { map: satin(bg, trim, s), roughness: .44, side: THREE.DoubleSide }), std(trim, { roughness: .5 }), std(bg, { roughness: .5 })]);
+    const rim = new THREE.TorusGeometry(r0, .0013, 7, 72), knob = new THREE.SphereGeometry(.004, 14, 8);
+    const one = (k, x, y, z, ax = 0, az = 0) => { const q = new THREE.Group(), [m, t, b] = mats[k % 3]; q.position.set(x, y, z); q.rotation.set(ax, k * 1.3, az, 'ZXY'); g.add(q); put(cap, m, q); put(rim, t, q, 0, .001, 0).rotation.x = Math.PI / 2; put(knob, b, q, 0, h0 + .001, 0).scale.y = .55; return q; };
+    const r = rng(17), top = [];
+    for (let i = 0; i < 12; i++) top.push(one(i, -.052 + (r() - .5) * .004, .0015 + i * .0082, -.01 + (r() - .5) * .004, (r() - .5) * .03, (r() - .5) * .03));
+    for (let i = 0; i < 5; i++) one(i + 1, .098 + (r() - .5) * .003, .0015 + i * .0082, .022 + (r() - .5) * .003, (r() - .5) * .03, (r() - .5) * .03);
+    return top[11];
+  }
+
+  return { suitcase, filmReel, seventeenKippot, openTable, mashke, houseKey, schoolBell, pointedShoes, airTicket, tornCorner, cousinsLetter, honoursCase, lathe, flat };
 }

@@ -3458,10 +3458,19 @@ export async function createStudy(canvas, opt = {}) {
   put(RB(CW - .08, .07, CD - .07, .004), M.mapleEdge, cab, 0, .035, CD / 2 - .02);
   cabinet(cab, M.mapleEdge, -CW / 2, CW / 2, .07, FT - .035, .012, CD - .02, []);
   put(B(CW - .036, .016, CD - .05), M.maple, cab, 0, .4, CD / 2 - .015);
-  const schoolIn = cupboard(cab, 'cab-1', 'Front cabinet, the school bell', -CW / 2 + .006, CW / 2 - .006, .078, FT - .042, CD + .002, [M.maple, M.mapleEdge], true, knob);
+  const schoolIn = cupboard(cab, 'cab-1', 'Front cabinet, four keepsakes', -CW / 2 + .006, CW / 2 - .006, .078, FT - .042, CD + .002, [M.maple, M.mapleEdge], true, knob);
   // the bell for the school gate, where he greeted four hundred pupils every morning
-  const bell = new THREE.Group(); bell.position.set(0, .408, .23); schoolIn.add(bell);
+  const bell = new THREE.Group(); bell.position.set(-.02, .408, .22); schoolIn.add(bell);
   const { swing, clap } = keep.schoolBell(bell);
+  // with it, three more from other years: the escape, the wedding film, and Suriname
+  const movie = new THREE.Group(); movie.position.set(-.3, .408, .2); schoolIn.add(movie);
+  const reelSpin = keep.filmReel(movie); drawerOf.wedding = 'cab-1'; addObject('wedding', movie, { dir: [.05, .3, 1], size: .3 });
+  onFocus('wedding', k => { reelSpin.rotation.z = -k * TAU * 1.5; });
+  const caps = new THREE.Group(); caps.position.set(.29, .408, .2); schoolIn.add(caps);
+  const topCap = keep.seventeenKippot(caps), capY = topCap.position.y; drawerOf.kippot = 'cab-1'; addObject('kippot', caps, { dir: [-.05, .42, 1], size: .4 });
+  onFocus('kippot', k => { topCap.position.y = capY + .035 * k; topCap.rotation.x = -.25 * k; });
+  const trunk = new THREE.Group(); trunk.position.set(-.16, .088, .19); trunk.rotation.y = .16; schoolIn.add(trunk);
+  keep.suitcase(trunk); drawerOf.suitcase = 'cab-1'; addObject('suitcase', trunk, { dir: [.05, .26, 1], size: .46 });
   drawerOf.bell = 'cab-1'; addObject('bell', bell, { dir: [-.12, .32, 1], size: .32 });
   onFocus('bell', k => { const s = Math.sin(k * TAU * 2) * (1 - k); swing.rotation.z = .26 * s; clap.rotation.z = -.45 * s; });
   block(-CW / 2 - 0.02, CW / 2 + 0.02, FZ - CD - 0.04, FZ, .87);
@@ -3885,7 +3894,7 @@ export async function createStudy(canvas, opt = {}) {
     if(id==='map'){pos.x=.982;pos.z=side==='bottom'?3.03:3.51}
     if(id==='writings'){pos.set(side==='bottom'?1.13:.44,1.18,3.23)}
     if(id==='videos'){pos.z=Math.max(-2.04,pos.z);pos.x=Math.max(.64,pos.x)}
-    if(id==='wedding'||id==='yael'){pos.z=Math.max(-2.07,pos.z)}
+    if(id==='yael'){pos.z=Math.max(-2.07,pos.z)}
     if(id==='photo-suriname')pos.x=Math.min(1.52,pos.x);
     if(id==='family')pos.set(.19,1.338,-1.885);
     if(id==='memory')pos.set(.12,1.32,4.225);

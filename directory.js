@@ -1,13 +1,13 @@
 import {objects,photos} from './content.js';
 const labels={
- 'drawer-l1':'Bar Mitzvah letter','drawer-l2':'Airmail and an air ticket','drawer-l3':'Portuguese dictionary','cab-1':'The school bell','drawer-r3':'Pocket luach','con-c1':'Press cuttings','con-c2':'Honours','con-c3':'Pointed shoes','crd-1':'Beit Chabad album','crd-2':'Bottle and cup','drawer-r1':'The Rebbe’s dollars','drawer-r2':'Letters and chocolate'
+ 'drawer-l1':'Bar Mitzvah letter','drawer-l2':'Airmail and an air ticket','drawer-l3':'Portuguese dictionary','cab-1':'Suitcase, film, bell and kippot','drawer-r3':'Pocket luach','con-c1':'Press cuttings','con-c2':'Honours','con-c3':'Pointed shoes','crd-1':'Beit Chabad album','crd-2':'Bottle and cup','drawer-r1':'The Rebbe’s dollars','drawer-r2':'Letters and chocolate'
 };
 const entries=[
  ['On the desk','gemara glasses today videos yael family pushka'],
  ['In the desk drawers','barmitzvah dictionary letters ticket luach chana corner dollars cousin elite'],
  ['On and in the console','together award archive honours shoes'],
  ['On and in the side cabinet','building key tanyas album-2 blessings'],
- ['On and in the front cabinet','felicidade memory bell'],
+ ['On and in the front cabinet','felicidade memory suitcase wedding bell kippot'],
  ['Around the room','antarctica albums emblem map rebbe rebbe-photos esther clock'],
  ['On the walls','bush-signed card-40 wall-letter-1 wall-letter-2 wall-letter-3 wall-letter-6 decree-2'],
  ['Bookcase','writings']
@@ -27,6 +27,8 @@ const paths={
  bell:'M16 3V7M7 24Q10 20 10 14Q10 7 16 7Q22 7 22 14Q22 20 25 24ZM13 27Q16 30 19 27',
  shoes:'M3 9V24H29Q29 20 22 18Q16 16 14 9Q8 12 3 9ZM15 13L19 11M17 16L21 14',
  ticket:'M3 9H29V14Q26 16 29 18V23H3V18Q6 16 3 14ZM20 9V23M7 14H16M7 18H13',
+ suitcase:'M3 10H29V27H3ZM11 10V6H21V10M9 10V27M23 10V27',
+ kippot:'M3 21Q4 8 16 8Q28 8 29 21ZM3 21Q16 26 29 21M16 8V23',
  tray:'M3 14L7 6H25L29 14V20H3ZM3 14H12L14 16H18L20 14H29M3 24H29'
 };
 function icon(k){

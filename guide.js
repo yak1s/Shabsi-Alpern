@@ -20,8 +20,20 @@ export const guide = [
     "stops": ["dokshitz", "cincinnati", "worcester", "brooklyn", "rio", "saopaulo"],
     "body": [
       "In Dokshitz, a small Chassidic town near the prewar border of Poland and Belarus, Menachem Mendel and Musia Alperin welcomed their only child, Shabsi.",
-      "He was about three when war broke out. Rabbi Alpern calls their escape to America a miracle. The first person to give the family a home there was Reb Yochanan Gordon, himself a Chassid from Dokshitz."
+      "His road would lead from there to Cincinnati, Worcester and Brooklyn, and at twenty-four to Brazil. He has lived there ever since."
     ]
+  },
+  {
+    "title": "A miraculous escape",
+    "date": "Dokshitz to America · about 1939–40",
+    "era": "The suitcase",
+    "object": "suitcase",
+    "body": [
+      "Shabsi was about three when war broke out. The family got out of Europe and reached the United States. Rabbi Alpern calls their escape a miracle.",
+      "The first person to give them a home in America was Reb Yochanan Gordon, himself a Chassid from Dokshitz.",
+      "They settled in Cincinnati, Ohio, where Shabsi’s father served as rabbi and *shochet*. Seven years later he took the same post in Worcester, Massachusetts, at Bnei Yaakov Nusach Ari."
+    ],
+    "credit": "The suitcase is a reconstruction."
   },
   {
     "title": "Before his Bar Mitzvah",
@@ -29,7 +41,6 @@ export const guide = [
     "era": "The letter in the top drawer",
     "object": "barmitzvah",
     "body": [
-      "The Alperns settled in Cincinnati, Ohio, where Shabsi’s father served as rabbi and *shochet*. Seven years later he took the same post in Worcester, Massachusetts, at Bnei Yaakov Nusach Ari.",
       "Just before turning thirteen, Shabsi left his parents in Worcester to study at Tomchei Temimim, at the corner of Bedford Avenue and Dean Street in Brooklyn.",
       "His father took him to the Frierdiker Rebbe for a blessing. Shabsi strained to hear, so the secretary, Reb Elye Simpson, repeated the words. It was the only time Shabsi ever saw the Frierdiker Rebbe.",
       "A letter of congratulations came before the Bar Mitzvah. The signature began with a printed Hebrew letter *yud*, as it did throughout the last year of the Frierdiker Rebbe’s life."
@@ -61,9 +72,9 @@ export const guide = [
   },
   {
     "title": "Under the chuppah",
-    "era": "Esther’s portrait",
+    "era": "The film reel",
     "date": "17 Kislev 5721 · 6 December 1960",
-    "object": "esther",
+    "object": "wedding",
     "photo": "wedding",
     "action": "Shabsi and Esther at their Sheva Brachos",
     "body": [
@@ -79,14 +90,13 @@ export const guide = [
     "era": "The pointed shoes",
     "date": "Pesach 5721 · April 1961",
     "object": "shoes",
-    "photo": "early-speech",
-    "action": "See him in Brazil in 1961",
     "body": [
       "After the wedding, Shabsi and Esther made their home in an apartment in Crown Heights, Brooklyn. Four months later, on the seventh day of Pesach, Shabsi set out with a group walking to Williamsburg.",
       "Just past Eastern Parkway, a man in old-fashioned pointed shoes caught his eye. He was a Jewish businessman visiting from Brazil. Shabsi invited him to join the walk and afterwards brought him back to the apartment for the holiday meal. They talked late into the night.",
       "Their guest had a question. Would the young couple come to Brazil? After Yom Tov, Rabbi Alpern wrote to the Rebbe. The answer came quickly. Yes."
     ]
   },
+  farewell,
   {
     "title": "Why American stamps?",
     "era": "The desk drawer",
@@ -95,7 +105,7 @@ export const guide = [
     "photo": "letter-1",
     "action": "Read a later letter from the Rebbe",
     "body": [
-      "The first leg of their flight from New York was scheduled for Caracas, Venezuela. On Thursday, July 20, 1961, the Alperns landed in Rio de Janeiro. Shabsi became principal of a small Jewish school and rabbi of its shul. Esther taught there too. Why would a young rabbi living in Brazil keep a supply of United States stamps?",
+      "In Rio de Janeiro Shabsi became principal of a small Jewish school and rabbi of its shul. Esther taught there too. Why would a young rabbi living in Brazil keep a supply of United States stamps?",
       "For five years the Alperns had no telephone at home. Every Sunday morning Rabbi Alpern wrote a report to the Rebbe. An answer came every two or three weeks, sometimes just two lines.",
       "If a letter couldn’t wait, he took it to the airport. He would find a Jewish passenger flying to New York and ask him to drop it into a mailbox on arrival. The Rebbe could have it the next day."
     ]
@@ -129,13 +139,13 @@ export const guide = [
   },
   {
     "title": "Making time for each student",
-    "era": "The model on the side cabinet",
+    "era": "The key to the first house",
     "date": "Chanukah 5734 · 1973",
-    "object": "building",
+    "object": "key",
     "photo": "facade",
-    "action": "Compare the model with the building",
+    "action": "See the building that came later",
     "body": [
-      "On the first night of Chanukah, December 19, 1973, Rabbi and Rebbetzin Alpern opened Beit Chabad do Brasil in a rented house in São Paulo. Esther began publishing *Chabad News*, which she would edit for nearly thirty years.",
+      "On the first night of Chanukah, December 19, 1973, Rabbi and Rebbetzin Alpern opened Beit Chabad do Brasil in a rented house in São Paulo. The owner had handed over the key only a few hours before the first candle. Esther began publishing *Chabad News*, which she would edit for nearly thirty years.",
       "On Tuesday nights hundreds of young people sometimes came to his class. For Rabbi Alpern the size of the crowd posed a very practical problem. How could he get to know each student?",
       "His solution was to divide the class into smaller groups. Years earlier, as a school principal, he had stood at the gate every morning to greet each of the four hundred children with a smile."
     ]

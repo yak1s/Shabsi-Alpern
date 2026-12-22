@@ -320,6 +320,18 @@ export const encounters = [
 ];
 
 export const stories = {
+  suitcase: {
+    title: "A miraculous escape", meta: "Dokshitz to America · about 1939–40",
+    body: ["Shabsi was about three when the Second World War broke out. He was the only child of Rabbi Menachem Mendel and Musia Alperin. The family got out of Europe and reached the United States, an escape he later called a miracle.",
+      "The first person to give them a home in America was Reb Yochanan Gordon, himself a Chassid from Dokshitz. Then his father became rabbi and *shochet* of a synagogue in Cincinnati, Ohio."],
+    see: ["map", "Follow the journey on the map"],
+  },
+  kippot: {
+    title: "Seventeen at one Bar Mitzvah", meta: "Suriname · about 1984", photo: "suriname",
+    body: ["Rabbi Alpern flew to Suriname to lead a communal Bar Mitzvah for seventeen Jews. The country’s national television broadcast it.",
+      "The stack holds seventeen kippot, one for each of them."],
+    see: ["antarctica", "The same year, a call from Antarctica"],
+  },
   gemara: {
     title: "A few minutes before every birthday", meta: "The open Gemara · 770 Eastern Parkway, 1950s",
     body: ["Every year, just before his birthday on 1 Elul, Shabsi had a private audience with the Rebbe. It lasted two or three minutes, a little longer if his father came along.",
@@ -411,7 +423,7 @@ export const stories = {
       `A home film of their Sheva Brachos survives; this still is from two minutes and fifty-eight seconds in. Seven months later they were in Rio. The film plays on the iMac on his desk.`,
     ],
     links: [{ label: "Home film, YouTube · Moshe Sasonkin", url: "https://www.youtube.com/watch?v=_BUOzm5_-UA&t=178s" }],
-    see: ["videos", "Play the film on the iMac"],
+    play: 0,
   },
   together: {
     title: "Arm in arm",
@@ -850,6 +862,9 @@ export const objects = {
   tanyas: "100 Tanyas · 1984",
   antarctica: "Telephone · Worcester and Antarctica",
   felicidade: "Keepsake box · Projeto Felicidade",
+  wedding: "Film reel · their Sheva Brachos, 1960",
+  suitcase: "Suitcase · the escape to America",
+  kippot: "Seventeen kippot · Suriname",
   bell: "School bell · four hundred pupils",
   shoes: "Pointed shoes · the visitor from Brazil",
   lamp: "Desk lamp · switch on or off",

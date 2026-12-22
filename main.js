@@ -17,7 +17,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow = () => innerWidth <= 760;
 
 let pendingEntry=null,ready=false,flat=false;
-const reconstruction='The study is a reconstruction. The keepsakes inside the box are illustrations. The map uses Natural Earth boundaries. The Elite wrapper is based on a product photograph from Einstein Online. Family photographs document the wall of letters, console and corner beside the window. The desk and seating also draw on interview images and family descriptions. The front wall, tables, bookshelves and drawer contents are illustrative. So are the key, school bell, air ticket, shoes, bottle, torn corner and East German letter: each was made to mark a story Rabbi Alpern has told, and none is the original. The medals are illustrations based on São Paulo Decree 29.727 (1989) and ALESP Ato da Mesa 11 (2019). The two covers and one title page in the reader come from the original files published by Beit Chabad do Brasil. Other bindings and magazine covers are reconstructions. The pushka uses the artwork provided for this visit.';
+const reconstruction='The study is a reconstruction. The keepsakes inside the box are illustrations. The map uses Natural Earth boundaries. The Elite wrapper is based on a product photograph from Einstein Online. Family photographs document the wall of letters, console and corner beside the window. The desk and seating also draw on interview images and family descriptions. The front wall, tables, bookshelves and drawer contents are illustrative. So are the key, school bell, suitcase, film reel, kippot, air ticket, shoes, bottle, torn corner and East German letter: each was made to mark a story Rabbi Alpern has told, and none is the original. The medals are illustrations based on São Paulo Decree 29.727 (1989) and ALESP Ato da Mesa 11 (2019). The two covers and one title page in the reader come from the original files published by Beit Chabad do Brasil. Other bindings and magazine covers are reconstructions. The pushka uses the artwork provided for this visit.';
 const panel = $('#panel'), pbody = $('.panel-body', panel), book = $('#book'), tag = $('#tag'), loader = $('#loader'), read = $('#read');
 let study = null, entered = false, firstHome = true, chapter = -1, lastChapter = -1, bookTimer = 0;
 const bk = { id: 'albums', i: -1 };
@@ -31,7 +31,7 @@ const TITLES = {
   barmitzvah: 'the Bar Mitzvah letter', chana: 'the letters from Rebbetzin Chana', corner: 'the torn corner of a letter', dollars: 'the hundred dollars', cousin: 'the letter from East Germany', ticket: 'the air ticket',
   gemara: 'the open Gemara', key: 'the key to the first house', bell: 'the school bell', shoes: 'the pointed shoes', honours: 'his honours',
   about: 'about Rabbi Alpern', albums: 'his story album', family: 'the family album', 'album-2': 'the Beit Chabad Central album',
-  videos: 'the video library', wedding: 'the Sheva Brachos photograph', yael: 'the photograph of Mrs. Yael Alpern', rebbe: 'encounters with the Rebbe', 'rebbe-photos': 'the photographs with the Rebbe', timeline: 'the timeline', luach: 'the pocket luach',
+  videos: 'the video library', wedding: 'the wedding film', suitcase: 'the suitcase', kippot: 'the seventeen kippot', yael: 'the photograph of Mrs. Yael Alpern', rebbe: 'encounters with the Rebbe', 'rebbe-photos': 'the photographs with the Rebbe', timeline: 'the timeline', luach: 'the pocket luach',
   map: 'the route map', writings: 'his writings', archive: 'press and honours', letters: 'letters from Rio', blessings: 'the mashke and the cup',
   building: 'the model of Beit Chabad Central', tanyas: 'the 100 Tanyas', antarctica: 'Antarctica and Suriname', felicidade: 'Projeto Felicidade and Lev',
   esther: 'the portrait of Rebbetzin Esther', together: 'the photograph by the door', award: 'the globe on the console', 'bush-signed': 'the photographs with President Bush', 'card-40': 'the card for forty years',
@@ -137,7 +137,7 @@ function story(key) {
   const s = C.stories[key];
   return `<p class="meta">${esc(s.meta)}</p><h2>${fmt(s.title)}</h2>${s.photo && C.photos[s.photo]?.src ? fig(s.photo) : ''}
     ${s.steps ? `<ol class="steps">${s.steps.map(([a, b]) => `<li><b>${esc(a)}</b><span>${fmt(b)}</span></li>`).join('')}</ol>` : ''}
-    ${(s.body || []).map(p => `<p>${fmt(p)}</p>`).join('')}${moreHTML(key)}
+    ${(s.body || []).map(p => `<p>${fmt(p)}</p>`).join('')}${s.play != null && canPlay(C.videos[s.play]) ? `<p><button type="button" class="btn small primary" data-play="${s.play}">▶ Play the film on the iMac</button></p>` : ''}${moreHTML(key)}
     ${s.links ? `<p class="src">Source · ${s.links.map(l => esc(l.label)).join(' · ')}</p>` : ''}${s.see ? `<p><a class="look" href="#${esc(s.see[0])}">${esc(s.see[1])} →</a></p>` : ''}<p><a class="look" href="#read">Read his whole story →</a></p>`;
 }
 
@@ -203,7 +203,7 @@ const OBJ = {
  collection:{render:()=>directory(study,OBJ,photoLabels())},
   about: { render: R.about, view: 'photo-portrait' }, videos: { render: R.videos }, rebbe: { render: R.rebbe }, timeline: { render: R.timeline },
   map: { render: R.map, after: () => study?.setMapStops(C.stops.map(s => s.id)) }, writings: { render: R.writings }, archive: { render: R.archive },
-  wedding: { render: () => story('wedding'), view: 'esther' }, esther: { render: () => story('esther') }, award: { render: () => story('award') }, luach: { render: () => story('pocket') },
+  wedding: { render: () => story('wedding') }, esther: { render: () => story('esther') }, award: { render: () => story('award') }, luach: { render: () => story('pocket') },
   'bush-signed': { render: presidentHTML }, 'card-40': { render: () => story('card40') }, letters: { render: () => story('letters') }, blessings: { render: () => story('blessings') },
   building: { render: () => story('building') }, tanyas: { render: () => story('tanyas') }, antarctica: { render: () => story('antarctica') },
   felicidade: { render: () => story('felicidade') }, yael: { render: () => story('yael') }, together: { render: () => story('together') },
@@ -211,7 +211,7 @@ const OBJ = {
   honours: { render: () => R.archive(1) }, 'rebbe-photos': { render: R.rebbePhotos, view: 'rebbe' },
   albums: { book: true }, family: { book: true }, 'album-2': { book: true },
 };
-for(const id of ['gemara','key','bell','ticket','corner','cousin','shoes'])OBJ[id]={render:()=>story(id)};
+for(const id of ['gemara','key','bell','suitcase','kippot','ticket','corner','cousin','shoes'])OBJ[id]={render:()=>story(id)};
 OBJ.emblem={render:()=>`<p class="meta">Brooklyn · July 1961</p><h2>${farewell.title}</h2>${farewell.body.map(p=>'<p>'+fmt(p)+'</p>').join('')}<small>Rabbi Alpern’s account · JEM, The Missing Farewell</small>`};
 OBJ.today={render:()=>`<p class="meta">At his desk</p><h2>Today, and later</h2><p>Rabbi Alpern kept a separate tray for the papers he wanted to deal with that day. The ones that could wait went into a second tray beside it. That kept the day’s work together.</p>`};
 Object.assign(C.objects,{memory:'Memórias do Coração',today:'Letter trays · today, and later',elite:'Elite milk chocolate'});
@@ -322,7 +322,7 @@ function chapterHTML(i) {
     ${i===0?journeyHTML():""}
     ${quoteHTML(ch.quote)}${ch.credit?`<small>${esc(ch.credit)}</small>`:''}
     ${extra?`<div class="guide-extra">${extra}</div>`:''}
-    ${i===n-1?`<div class="invitation"><h3>Stay a little longer</h3><p>The office is yours to explore. Try on the glasses beside the open Gemara, lift the telephone, or find the chocolate tucked away in a drawer.</p><a class="btn" href="#place-overview">Explore the office →</a></div>`:''}
+    ${i===n-1?`<div class="invitation"><h3>Stay a little longer</h3><p>The office is yours to explore. Try on the glasses beside the open Gemara, open the cabinets, lift the telephone, or find the chocolate tucked away in a drawer.</p><a class="btn" href="#place-overview">Explore the office →</a></div>`:''}
     <nav class="ch-nav" aria-label="Tour"><button type="button" class="prev" ${i ? '' : 'disabled'}>← Back</button>
     <div class="dots">${guide.map((c, k) => `<button type="button" data-k="${k}" class="${k === i ? 'on' : k < i ? 'past' : ''}" aria-label="Stop ${k + 1}: ${esc(plain(c.title))}" title="${esc(c.era)} · ${esc(plain(c.title))}"></button>`).join('')}</div>
     <button type="button" class="next">${i < n - 1 ? 'Next →' : 'Explore →'}</button></nav>`;
@@ -460,7 +460,7 @@ function showObject(id) {
   if(id==='glasses')wear(true);
   if(id.startsWith('bk-')||id==='dictionary')sound('page');
   if(id==='antarctica')sound('phone');
-  if(id==='felicidade')sound('box');
+  if(id==='felicidade'||id==='suitcase')sound('box');
   if(id==='bell')sound('bell');
   chapter = -1; firstHome = false;
   study?.setScreen(null);
@@ -473,7 +473,7 @@ function showObject(id) {
     study.arrived(()=>setTimeout(()=>{if(location.hash==='#'+id)openBook(id)},160));
     return;
   }
-  if(!/^(bk-|glasses|felicidade|antarctica|collection|dictionary|bell)/.test(id)){
+  if(!/^(bk-|glasses|felicidade|antarctica|collection|dictionary|bell|suitcase)/.test(id)){
     sound(/^(photo-|yael|together|esther|wedding|rebbe|award|bush-|oval-|decree-|wall-)/.test(id)?'frame':/^(blessings|key|honours|emblem)/.test(id)?'cup':id==='videos'?'click':'paper')
   }
   const [side, frac] = frame();
@@ -878,10 +878,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!finder.hidden){closePlaces(
 
 function updNav(st) {
  const list={
-  'drawer-l1':['barmitzvah'],'drawer-l2':['letters','ticket'],'drawer-l3':['dictionary'],'cab-1':['bell'],'drawer-r3':['luach'],'con-c1':['archive'],'con-c2':['honours'],'con-c3':['shoes'],'crd-1':['album-2'],'crd-2':['blessings'],'drawer-r1':['dollars','cousin'],'drawer-r2':['chana','corner','elite']
+  'drawer-l1':['barmitzvah'],'drawer-l2':['letters','ticket'],'drawer-l3':['dictionary'],'cab-1':['wedding','bell','kippot','suitcase'],'drawer-r3':['luach'],'con-c1':['archive'],'con-c2':['honours'],'con-c3':['shoes'],'crd-1':['album-2'],'crd-2':['blessings'],'drawer-r1':['dollars','cousin'],'drawer-r2':['chana','corner','elite']
  }[st.drawer]||[];
  const link=$('.inside');link.hidden=!list.length;
- const titles={barmitzvah:'Bar Mitzvah letter',dictionary:'Dictionary',letters:'Airmail',ticket:'Air ticket',bell:'School bell',luach:'Pocket luach',archive:'Press cuttings',honours:'His honours',shoes:'The shoes','album-2':'Beit Chabad album',blessings:'Bottle & cup',dollars:'The dollars',cousin:'East Germany',chana:'Letters',corner:'Torn corner'};
+ const titles={barmitzvah:'Bar Mitzvah letter',dictionary:'Dictionary',letters:'Airmail',ticket:'Air ticket',bell:'School bell',wedding:'Wedding film',kippot:'Kippot',suitcase:'Suitcase',luach:'Pocket luach',archive:'Press cuttings',honours:'His honours',shoes:'The shoes','album-2':'Beit Chabad album',blessings:'Bottle & cup',dollars:'The dollars',cousin:'East Germany',chana:'Letters',corner:'Torn corner'};
  link.innerHTML=list.map(k=>k==='elite'?'<button data-sweet>Elite chocolate</button>':`<a href="#${k}">${esc(titles[k]||C.objects[k])}</a>`).join('');
  if(list.includes('elite'))$('[data-sweet]',link).onclick=()=>study.operate('elite');
   nav3d.hidden = !entered;
