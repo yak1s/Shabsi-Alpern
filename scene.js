@@ -1694,7 +1694,10 @@ export async function createStudy(canvas, opt = {}) {
   const proxies = [], views = {}, hl = {}, animators = [], noAO = [];
   // floor footprints the visitor walks around: [x0, x1, z0, z1]
   const blockers = [];
-  const block = (x0, x1, z0, z1) => blockers.push([Math.min(x0, x1), Math.max(x0, x1), Math.min(z0, z1), Math.max(z0, z1)]);
+  const block = (x0, x1, z0, z1, h) => { blockers.push([Math.min(x0, x1), Math.max(x0, x1), Math.min(z0, z1), Math.max(z0, z1)]); if (h) solid(x0, x1, z0, z1, h); };
+  // the same furniture as boxes with a height, which the camera may pass over but never enter
+  const solids = [];
+  const solid = (x0, x1, z0, z1, h, y = 0) => solids.push([Math.min(x0, x1), Math.max(x0, x1), Math.min(z0, z1), Math.max(z0, z1), h, y]);
 
   await step(0.18, 'Mixing the paint');
   const [stone,irradiance,oak,cloth]=await Promise.all(['granite.webp','irradiance.webp','maple.webp','weave.webp'].map(printed));
@@ -2042,7 +2045,8 @@ export async function createStudy(canvas, opt = {}) {
   desk.updateMatrixWorld(true);
   // 2.3 m long: the extra length is on his left, the side of the sofa (local -x is world +x)
   const DX = -0.15;
-  block(-1.195, 1.105, -1.51, -0.65);
+  block(-1.195, 1.105, -1.51, -0.65, .79);
+  solid(.45, 1.05, -1.0, -.66, 1.21); solid(.13, .43, -.93, -.75, 1.17); solid(-1.11, -.88, -1.1, -.9, 1.03); // the iMac, the lamp and the photograph on it
   let writingPad;
   const desktop=put(RB(2.3, 0.045, 0.86, 0.012, 3), M.honey.clone(), desk, DX, DESK - 0.0225, -1.05);
   put(RB(2.26, 0.02, 0.82, 0.006), M.honeyDark, desk, DX, DESK - 0.054, -1.05);
@@ -2153,6 +2157,7 @@ export async function createStudy(canvas, opt = {}) {
     }
     addObject('chair', ch, { noView: true, pad: 0.02 });
     block(-.535, .145, -2.38, -1.7);
+    solid(-.53, .14, -2.3, -1.78, .76); solid(-.47, .08, -2.42, -2.16, 1.4);
   }
 
   // ---------- cabinets with doors ----------
@@ -2165,23 +2170,26 @@ export async function createStudy(canvas, opt = {}) {
     for (const x of [x0 + t / 2, x1 - t / 2, ...dividers]) put(B(t, h, d), mat, parent, x, cy, cz);
     put(B(w, h, t), mat, parent, cx, cy, z0 + t / 2);
   }
+  const shadeM = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   // one or two hinged leaves over the opening x0–x1, y0–y1, their fronts at z; returns the group for the contents
   function cupboard(parent, id, name, x0, x1, y0, y1, z, mat, pair, handle, right) {
-    const t = .02, h = y1 - y0, doors = new THREE.Group(); parent.add(doors);
+    const t = .02, h = y1 - y0, shades = [], doors = new THREE.Group(); parent.add(doors);
     const leaves = (pair ? [[x0, (x0 + x1) / 2, 1], [(x0 + x1) / 2, x1, -1]] : [[x0, x1, right ? -1 : 1]]).map(([a, b, s]) => {
       const w = b - a, pv = new THREE.Group(); pv.position.set(s > 0 ? a : b, (y0 + y1) / 2, z - t); doors.add(pv);
       put(RB(w - .005, h, t, .004), mat[0], pv, s * w / 2, 0, t / 2);
       put(RB(w - .1, h - .1, .008, .003), mat[1], pv, s * w / 2, 0, t + .003);
       handle(pv, s * (w - .032), t);
+      // an unseen shade above the open door keeps slivers of sun out of the cupboard
+      const shade = put(B(w + .1, .5, .01), shadeM, pv, s * (w / 2 - .04), h / 2 + .24, t / 2); shade.receiveShadow = false; shade.visible = false; shade.userData.noPick = true; noAO.push(shade); shades.push(shade);
       for (const y of [-h / 2 + .07, h / 2 - .07]) put(CY(.0045, .0045, .045, 12), M.oldBrass, pv, s * .002, y, t + .001);
       return [pv, s];
     });
     const inner = new THREE.Group(); parent.add(inner);
-    drawers[id] = { inner, k: 0, open: false, name, apply: k => { for (const [pv, s] of leaves) pv.rotation.y = -s * k * 1.85; },
+    drawers[id] = { inner, k: 0, open: false, name, apply: k => { for (const [pv, s] of leaves) pv.rotation.y = -s * k * 1.85; for (const m of shades) m.visible = k > .02; },
       view: () => {
         parent.updateWorldMatrix(true, false);
         const target = parent.localToWorld(new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, z - .16)), n = new THREE.Vector3(0, 0, 1).applyQuaternion(parent.getWorldQuaternion(new THREE.Quaternion()));
-        return { pos: target.clone().addScaledVector(n, camera.aspect < .8 ? 1.25 : 1.05).add(new THREE.Vector3(0, .34, 0)), target };
+        return clearView({ pos: target.clone().addScaledVector(n, camera.aspect < .8 ? 1.25 : 1.05).add(new THREE.Vector3(0, .42, 0)), target });
       } };
     toggles[id] = direct => toggleDrawer(id, undefined, direct);
     openParts.push([id, doors]);
@@ -2715,12 +2723,13 @@ export async function createStudy(canvas, opt = {}) {
     const CL = 2.02, CDp = 0.42, CHt = 0.78;
     put(RB(CL, 0.035, CDp + 0.012, 0.008), M.honey, con, 0, CHt - 0.0175, CDp / 2 + 0.006);
     put(RB(CL - 0.08, 0.08, CDp - 0.07, 0.004), std('#3a281a', { roughness: 0.6 }), con, 0, 0.04, CDp / 2 - 0.03);
-    cabinet(con, M.honey, -CL / 2 + .01, CL / 2 - .01, .08, CHt - .035, .004, CDp - .005, [-CL / 6, CL / 6]);
-    put(B(CL - .05, .66, .01), M.honey, con, 0, .412, .086); // a flat inner back, in front of the wall pilaster
+    const insideM = std(new THREE.Color(1.75, 2.35, 2.1), { map: T.honey, roughness: .82 }); // matte and lighter than the outside
+    cabinet(con, insideM, -CL / 2 + .01, CL / 2 - .01, .08, CHt - .035, .004, CDp - .005, [-CL / 6, CL / 6]);
+    put(B(CL - .05, .66, .01), insideM, con, 0, .412, .086); // a flat inner back, in front of the wall pilaster
     const bar = (leaf, x, t) => { put(CY(.005, .005, .13, 12), M.chrome, leaf, x, .12, t + .03); for (const e of [-.05, .05]) put(CY(.004, .004, .028, 8), M.chrome, leaf, x, .12 + e, t + .016).rotation.x = Math.PI / 2; };
     const [pressIn, honIn, shoesIn] = ['Press cuttings', 'Honours', 'Pointed shoes'].map((name, i) => {
       const bx = -CL / 2 + CL / 6 + i * CL / 3, bw = CL / 3 - .012;
-      if (i < 2) put(B(CL / 3 - .03, .016, CDp - .05), M.honey, con, bx, .33, CDp / 2 - .01);
+      if (i < 2) put(B(CL / 3 - .03, .016, CDp - .05), insideM, con, bx, .33, CDp / 2 - .01);
       return cupboard(con, `con-c${i + 1}`, `Console, ${name.toLowerCase()}`, bx - bw / 2, bx + bw / 2, .09, CHt - .042, CDp + .012, [M.honey2, M.honey], false, bar, i === 2);
     });
     pressIn.add(tray); tray.position.set(-CL / 3, .338, .25);
@@ -2752,7 +2761,7 @@ export async function createStudy(canvas, opt = {}) {
       addObject('together', tf, { dir: [0.35, 0.25, 1] });
       onFocus('together', k => { tf.rotation.y = 0.32 - k * 0.2; });
     }
-    block(-RW, -RW + 0.44, -3.00, -.89);
+    block(-RW, -RW + 0.44, -3.00, -.89, .8);
   }
 
   // on the console, the award of the Americas; in his desk, his pocket luach for 5786
@@ -2846,7 +2855,7 @@ export async function createStudy(canvas, opt = {}) {
   // Against the left wall, between his portrait and the front wall: two bays, four shelves.
   // Built in its own frame with its back to WZ; x runs left to right as you face it.
   const bc = new THREE.Group(); bc.rotation.y = Math.PI / 2; bc.position.set(-RW - WZ, 0, 3.28); bc.userData.dirFrame = true; room.add(bc);
-  block(-RW, -RW + 0.4, 2.50, 4.06);
+  block(-RW, -RW + 0.4, 2.50, 4.06, 1.86);
   const bx0 = -0.75, bx1 = 0.75, bw = bx1 - bx0, bd = 0.36, bh = 1.8, bcx = 0, bcz = WZ + bd / 2 + 0.005;
   for (const x of [bx0 + 0.015, bx1 - 0.015]) put(RB(0.03, bh, bd, 0.006), M.maple, bc, x, bh / 2, bcz);
   put(RB(0.024, bh - 0.12, bd - 0.02, 0.004), M.maple, bc, 0, 0.1 + (bh - 0.12) / 2, bcz);
@@ -3014,7 +3023,8 @@ export async function createStudy(canvas, opt = {}) {
   await step(0.7, 'Dialling the telephone');
   const BC1 = 2.17, BCH = 0.72;
   keep.openTable(room, 1.15, BC1, WZ + .012, WZ + .43, BCH);
-  block(1.15, BC1, WZ, WZ + .45);
+  block(1.15, BC1, WZ, WZ + .45, .9);
+  solid(1.8, 2.3, WZ, WZ + .5, 1.75);
   // the telephone and the Antarctica plate
   const st = new THREE.Group(); st.position.set(BC1 - 0.6, BCH - 0.625, WZ + 0.261); room.add(st);
   const phone = new THREE.Group(); phone.position.set(-0.03, 0.625, -0.04); phone.rotation.y = 0.35; st.add(phone);
@@ -3138,10 +3148,11 @@ export async function createStudy(canvas, opt = {}) {
   // Beit Chabad in and on one cabinet against the right wall: the album, the building, the key and the bottle
   // from its first winter, and the hundred Tanyas. Built with its back to WZ, then turned.
   const crG = new THREE.Group(); crG.rotation.y = -Math.PI / 2; crG.position.set(RW + WZ, 0, -1.42 - 1.95); crG.userData.dirFrame = true; room.add(crG);
-  block(RW - .54, RW, -2.1, -.42);
+  block(RW - .54, RW, -2.1, -.42, .81);
+  solid(RW - .45, RW, -1.92, -1.45, 1.17); solid(RW - .38, RW, -1.0, -.5, 1.27); // the model and the Tanya case
   put(RB(1.72, .035, .53, .008), M.maple, crG, 2.11, .7825, WZ + .267);
   put(RB(1.6, .07, .42, .004), M.mapleEdge, crG, 2.11, .035, WZ + .235);
-  cabinet(crG, M.maple, 1.27, 2.95, .07, .765, WZ + .012, WZ + .49, [2.11]);
+  cabinet(crG, M.mapleEdge, 1.27, 2.95, .07, .765, WZ + .012, WZ + .49, [2.11]);
   const knob = (leaf, x, t) => { put(CY(.004, .004, .016, 12), M.oldBrass, leaf, x, .1, t + .008).rotation.x = Math.PI / 2; put(new THREE.SphereGeometry(.012, 18, 12), M.oldBrass, leaf, x, .1, t + .022); };
   const [albumIn, drinkIn] = [[1.276, 2.107, 'the Beit Chabad album'], [2.113, 2.944, 'the bottle and cup']].map(([a, b, name], i) => {
     put(B(.81, .016, .45), M.maple, crG, (a + b) / 2, .3, WZ + .245);
@@ -3364,7 +3375,7 @@ export async function createStudy(canvas, opt = {}) {
   // map frame above credenza already placed; now the visitor table: keepsake box, family album, Memórias
   await step(0.86, 'Opening the albums');
   const vt=new THREE.Group();vt.position.set(2.086,0,1.552);vt.rotation.y=-Math.PI/2;vt.userData.dirFrame=true;room.add(vt);
-  block(1.797,2.375,1.262,1.842);
+  block(1.797,2.375,1.262,1.842,.62);
   const VT=.57;
   put(CY(.285,.283,.035,72),M.maple,vt,0,VT-.0175,0);
   put(CY(.277,.268,.014,72),M.oldBrass,vt,0,VT-.042,0);
@@ -3445,7 +3456,7 @@ export async function createStudy(canvas, opt = {}) {
   const CW = 1.16, CD = .4;
   put(RB(CW + .04, .035, CD + .03, .008), M.maple, cab, 0, FT - .0175, CD / 2 + .015);
   put(RB(CW - .08, .07, CD - .07, .004), M.mapleEdge, cab, 0, .035, CD / 2 - .02);
-  cabinet(cab, M.maple, -CW / 2, CW / 2, .07, FT - .035, .012, CD - .02, []);
+  cabinet(cab, M.mapleEdge, -CW / 2, CW / 2, .07, FT - .035, .012, CD - .02, []);
   put(B(CW - .036, .016, CD - .05), M.maple, cab, 0, .4, CD / 2 - .015);
   const schoolIn = cupboard(cab, 'cab-1', 'Front cabinet, the school bell', -CW / 2 + .006, CW / 2 - .006, .078, FT - .042, CD + .002, [M.maple, M.mapleEdge], true, knob);
   // the bell for the school gate, where he greeted four hundred pupils every morning
@@ -3453,7 +3464,8 @@ export async function createStudy(canvas, opt = {}) {
   const { swing, clap } = keep.schoolBell(bell);
   drawerOf.bell = 'cab-1'; addObject('bell', bell, { dir: [-.12, .32, 1], size: .32 });
   onFocus('bell', k => { const s = Math.sin(k * TAU * 2) * (1 - k); swing.rotation.z = .26 * s; clap.rotation.z = -.45 * s; });
-  block(-CW / 2 - 0.02, CW / 2 + 0.02, FZ - CD - 0.04, FZ);
+  block(-CW / 2 - 0.02, CW / 2 + 0.02, FZ - CD - 0.04, FZ, .87);
+  solid(-.62, -.2, FZ - .42, FZ, 1.3); solid(.1, .5, FZ - .36, FZ, .98); // the plant and the keepsake box
   // a potted plant at the other end of the table
   {
     const plant = new THREE.Group(); plant.position.set(0.41, FT, CD / 2 - .01); cab.add(plant);
@@ -3546,7 +3558,7 @@ export async function createStudy(canvas, opt = {}) {
 
   // the coat stand beside the shelves, his hat and coat on it
   const coat = new THREE.Group(); coat.position.set(-RW + 0.285, 0, 2.10); coat.rotation.y = -Math.PI / 2 + .18; room.add(coat);
-  block(-RW, -RW + .56, 1.82, 2.38);
+  block(-RW, -RW + .56, 1.82, 2.38, 2.02);
   const ebony = std('#1d1713', { map: T.walnut2, roughness: 0.4 });
   put(CY(0.17, 0.2, 0.035, 40), ebony, coat, 0, 0.0175, 0);
   put(CY(0.016, 0.02, 1.9, 20), ebony, coat, 0, 0.97, 0);
@@ -3626,11 +3638,13 @@ export async function createStudy(canvas, opt = {}) {
     return g;
   }
   // The places to sit, each approached from the open side of the group.
+  const seats=[];
   for (const [id,x,z,angle,width,n] of [['sit-north',1.264,.926,.95,.976,1],['sit-sofa',1.936,2.815,0,1.85,2],['sit-south',1.29,4.364,-.94,.976,1]]) {
     const piece=seat(x,z,-Math.PI/2+angle,width,n);
     addObject(id,piece,{noView:true,noProxy:true});
     const radius=n===2?.935:.667;
     block(n===2?1.46:x-radius,n===2?RW:x+radius,z-radius,z+radius);
+    seats.push([id,x,z,angle,width]);
     toggles[id]=()=>goPlace(id);
   }
   // white rope-twist panel mouldings with concave quarter-round corners on the wall behind the sofa,
@@ -3895,7 +3909,32 @@ export async function createStudy(canvas, opt = {}) {
     if(id==='emblem'){pos.z=Math.max(-.26,pos.z);pos.y=1.94}
 
     
-    return { pos: clampInside(pos), target };
+    return clearView({ pos: clampInside(pos), target });
+  }
+
+  // ---------- keeping out of the furniture ----------
+  // How high the camera must be at a spot on the floor to clear whatever stands there.
+  const CLEAR = .11;
+  function clearAt(x, z, pad = CLEAR, y = Infinity) {
+    let need = 0;
+    for (const [x0, x1, z0, z1, h] of solids) if (x > x0 - pad && x < x1 + pad && z > z0 - pad && z < z1 + pad && h + .07 > need) need = h + .07;
+    for (const [id, sx, sz, a, w] of seats) { // the seats stand at an angle: measured along their own sides
+      const c = Math.cos(a - Math.PI / 2), s = Math.sin(a - Math.PI / 2), dx = x - sx, dz = z - sz, u = dx * c - dz * s, v = dx * s + dz * c;
+      if (Math.abs(u) < w / 2 + pad && Math.abs(v) < .45 + pad) need = Math.max(need, v < -.12 ? 1.04 : Math.abs(u) > w / 2 - .17 ? .74 : .66);
+    }
+    return need;
+  }
+  const inSolid = p => p.y < clearAt(p.x, p.z);
+  // A view that would stand inside a piece of furniture comes forward until it is clear, and the lens widens to
+  // keep the same framing. If there is no room in front, it rises instead.
+  function clearView(v) {
+    if (!inSolid(v.pos)) return v;
+    const full = v.pos.distanceTo(v.target), p = new THREE.Vector3(), floor = Math.max(.36, full * .5);
+    for (let d = full; d >= floor; d -= .02) {
+      p.copy(v.pos).sub(v.target).multiplyScalar(d / full).add(v.target);
+      if (!inSolid(p)) return { pos: p.clone(), target: v.target, wide: Math.min(1.4, full / d) };
+    }
+    return { pos: p.copy(v.pos).setY(clearAt(v.pos.x, v.pos.z) + .02).clone(), target: v.target };
   }
 
   // ---------- where one can stand ----------
@@ -3994,7 +4033,7 @@ export async function createStudy(canvas, opt = {}) {
     const route = distance<.05?null:planRoute(camPos, pos);
     if (!route) {
       tw = { kind: 'line', p0: camPos.clone(), t0: camTarget.clone(), p1: pos.clone(), t1: target.clone(), k: 0, dur, arc: o.walk ? 0 : Math.min(0.3, camPos.distanceTo(pos) * 0.07) };
-      return;
+      liftPath(); return;
     }
     const curve=new THREE.CurvePath();
     for(let j=1;j<route.length;j++){
@@ -4003,6 +4042,19 @@ export async function createStudy(canvas, opt = {}) {
     }
     const len = curve.getLength();
     tw = { kind: 'route',walk:o.walk, curve, p0: camPos.clone(), t0: camTarget.clone(), p1: pos.clone(), t1: target.clone(), y0: camPos.y, y1: pos.y, d0: Math.max(0.5, camPos.distanceTo(camTarget)), d1: Math.max(0.3, pos.distanceTo(target)), k: 0, dur: Math.max(dur, Math.min(2.52, .23 + len / (o.walk ? 2.17 : 3.55))) };
+    liftPath();
+  }
+  // Where the path crosses above something, the camera is raised beforehand and let down after, never inside it.
+  const LIFT_N = 72;
+  function pathAt(k, out) {
+    if (tw.kind === 'line') { out.lerpVectors(tw.p0, tw.p1, k); out.y += Math.sin(Math.PI * k) * tw.arc; return out; }
+    tw.curve.getPointAt(k, out); out.y = THREE.MathUtils.lerp(THREE.MathUtils.lerp(tw.y0, 1.58, smooth(0, .21, k)), tw.y1, smooth(.79, 1, k)); return out;
+  }
+  function liftPath() {
+    const pts = Array.from({ length: LIFT_N + 1 }, (_, i) => pathAt(i / LIFT_N, new THREE.Vector3())), need = pts.map(p => clearAt(p.x, p.z)), at = [0];
+    for (let i = 1; i <= LIFT_N; i++) at.push(at[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].z - pts[i - 1].z));
+    tw.lift = pts.map((p, i) => { let y = p.y; for (let j = 0; j <= LIFT_N; j++) if (need[j]) y = Math.max(y, need[j] - 2.2 * Math.max(0, Math.abs(at[i] - at[j]) - .05)); return y - p.y; });
+    tw.lift[0] = tw.lift[LIFT_N] = 0;
   }
   const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3();
   const yawOf = v => Math.atan2(v.x, v.z), pitOf = v => Math.asin(Math.max(-1, Math.min(1, v.y / (v.length() || 1))));
@@ -4031,6 +4083,7 @@ export async function createStudy(canvas, opt = {}) {
       camTarget.copy(camPos).addScaledVector(_d, tw.d0 + (tw.d1 - tw.d0) * k);
       if (tw.k >= 1) camTarget.copy(tw.t1);
     }
+    if (tw.lift && tw.k < 1) { const q = k * LIFT_N, i = Math.floor(q), up = tw.lift[i] + (tw.lift[Math.min(LIFT_N, i + 1)] - tw.lift[i]) * (q - i); camPos.y += up; camTarget.y += up * (1 - k); }
     if (tw.k >= 1) {const done=tw.done;tw=null;ptrDirty=true;done?.()}
   }
   function currentView() {
@@ -4042,7 +4095,7 @@ export async function createStudy(canvas, opt = {}) {
   function apply(instant, dur = 1.5) {
     repaint=true;
     const v = currentView();
-    zoomT = mode.zoom ?? 1;
+    zoomT = (mode.zoom ?? 1) * (v.wide || 1);
     if (instant || reduced) { camPos.copy(v.pos); camTarget.copy(v.target); tw = null; ptrDirty=true;return; }
     flyTo(v.pos, v.target, dur);
   }
@@ -4345,7 +4398,7 @@ export async function createStudy(canvas, opt = {}) {
     if (d.view) return d.view();
     const c = d.g.parent.localToWorld(new THREE.Vector3(d.px, d.dy - 0.03, -0.711 + 0.33 - 0.13));
     const dir = new THREE.Vector3(0, 1, 0.55).normalize().applyQuaternion(desk.quaternion);
-    return { pos: c.clone().addScaledVector(dir, camera.aspect<.72?.585:.52), target: c };
+    return clearView({ pos: c.clone().addScaledVector(dir, camera.aspect<.72?.585:.52), target: c });
   }
   function toggleDrawer(id, force, direct=false) {
     const d = drawers[id];
@@ -4357,7 +4410,7 @@ export async function createStudy(canvas, opt = {}) {
     ptrDirty=true;
     if(!mode.drawer&&!mode.inspection)pushHistory();
     const v = drawerView(d);
-    mode = { kind: 'pose', id: null, side: 'none', frac: 0, pose: v, drawer: id }; focusedId = null; place = null;
+    mode = { kind: 'pose', id: null, side: 'none', frac: 0, pose: v, drawer: id, zoom: v.wide }; focusedId = null; place = null; zoomT = v.wide || 1;
     flyTo(clampInside(v.pos), v.target, 1.3); notify();
   }
   toggles.chair = () => goPlace('chair');
@@ -4649,7 +4702,7 @@ export async function createStudy(canvas, opt = {}) {
   addEventListener('resize', resize);
 
   camera.aspect = innerWidth / innerHeight; fitFov();
-  if (DEBUG) window.__dbg = { PHONE, THREE, scene, camera, renderer, suns, composer, pipe, gtao, bloom, views, camPos, camTarget, toggles, drawers, pickAt, rayHit, room, occ, region, GX, GN, freeAt, planRoute, goPlace, walkTo, PLACES, get mode() { return mode; }, get tw() { return tw; }, trace(n = 2000) { const out = []; let k = 0; while (tw && k++ < n) { stepTween(1 / 60); if (k % 10 === 0) out.push([+camPos.x.toFixed(2), +camPos.y.toFixed(2), +camPos.z.toFixed(2)]); } camera.position.copy(camPos); camera.lookAt(camTarget); return out; }, get degraded() { return degraded; }, get eve() { return eveK; }, get lamp() { return lampK; } };
+  if (DEBUG) window.__dbg = { objView, drawerView, clearAt, inSolid, solids, flyTo, liftPath, pathAt, LIFT_N, setTw(v) { tw = v; }, PHONE, THREE, scene, camera, renderer, suns, composer, pipe, gtao, bloom, views, camPos, camTarget, toggles, drawers, pickAt, rayHit, room, occ, region, GX, GN, freeAt, planRoute, goPlace, walkTo, PLACES, get mode() { return mode; }, get tw() { return tw; }, trace(n = 2000) { const out = []; let k = 0; while (tw && k++ < n) { stepTween(1 / 60); if (k % 10 === 0) out.push([+camPos.x.toFixed(2), +camPos.y.toFixed(2), +camPos.z.toFixed(2)]); } camera.position.copy(camPos); camera.lookAt(camTarget); return out; }, get degraded() { return degraded; }, get eve() { return eveK; }, get lamp() { return lampK; } };
   await step(0.94, 'Framing the photographs');
   await Promise.allSettled(photoWaits);
   if(soft) {

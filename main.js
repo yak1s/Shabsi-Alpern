@@ -585,10 +585,10 @@ function hideRead() {
 // ---------- loading ----------
 
 const lifeYears=[
- [1936,'Born in Dokshitz'],[1940,'The family escapes to America','c. 1940'],
- [1947,'A new home in Worcester','c. 1947'],[1949,'Bar Mitzvah in Brooklyn'],
+ [1936,'Born in Dokshitz'],[1940,'The family escapes to America'],
+ [1947,'A new home in Worcester'],[1949,'Bar Mitzvah in Brooklyn'],
  [1955,'Studying at 770 Eastern Parkway','1954–55'],[1960,'Marriage to Esther Kazen'],
- [1961,'Arrival in Rio de Janeiro'],[1964,'Teaching in São Paulo','c. 1964'],
+ [1961,'Arrival in Rio de Janeiro'],[1964,'Teaching in São Paulo'],
  [1973,'The first Beit Chabad house'],[1976,'Rua Chabad gets its name'],
  [1977,'Synagogue, mikveh and library open'],[1984,'A hundred towns in 33 days'],
  [1990,'A Tanya from the Rebbe'],[2001,'Projeto Felicidade begins'],[2002,'The 770-style building opens'],
