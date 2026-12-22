@@ -36,6 +36,7 @@ For another static host, serve this folder as the site root with no build comman
 | Homepage, controls and layout | index.html, design.css, study.css |
 | Loading milestones, navigation, albums and viewer | main.js, including lifeYears |
 | Guided visit, biography, object text and references | guide.js, content.js |
+| Models of the story keepsakes (key, bell, shoes, ticket, bottle, honours case) and the light tables | keepsakes.js |
 | Room geometry, camera, object interactions and materials | scene.js, tailoring.js, light.js and the texture images in this folder |
 | Picture quality: anti-aliasing, ambient occlusion, bloom, exposure, tone and grain | pipeline.js |
 | Light that bounces around the room, reflections in glass and metal | realism.js, baked/gi.bin |
@@ -46,7 +47,7 @@ For another static host, serve this folder as the site root with no build comman
 | Three publications, 516 page images | reader.js and read/ |
 | Three.js and its license | vendor/ |
 
-Keep object IDs consistent across the scene, tour and interface. The 3D room is generated in code. Look in scene.js to change furniture positions. For large layout changes, check light and shadow placement, collision boundaries and close-up camera positions too.
+Keep object IDs consistent across the scene, tour and interface. Each story has one object. An ID that was merged into another is listed in ALIAS in main.js, so old links still open. The 3D room is generated in code. Look in scene.js to change furniture positions. For large layout changes, check light and shadow placement, collision boundaries and close-up camera positions too.
 
 ## Baked light
 

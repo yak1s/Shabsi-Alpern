@@ -52,7 +52,7 @@ export const guide = [
     "title": "A few minutes before every birthday",
     "era": "The open Gemara",
     "date": "770 Eastern Parkway · 1954–1960",
-    "object": "about",
+    "object": "gemara",
     "body": [
       "In the school year of 1954–55, Shabsi moved from Bedford and Dean to the central yeshiva at 770 Eastern Parkway. His home was still in Crown Heights, where his father was rabbi of Chevra Shas.",
       "Every year, just before his birthday, Shabsi had a private audience with the Rebbe. Two or three minutes, he recalled. A little longer if his father came along.",
@@ -76,9 +76,9 @@ export const guide = [
   },
   {
     "title": "A guest for Yom Tov",
-    "era": "Their apartment in Crown Heights",
+    "era": "The pointed shoes",
     "date": "Pesach 5721 · April 1961",
-    "object": "albums",
+    "object": "shoes",
     "photo": "early-speech",
     "action": "See him in Brazil in 1961",
     "body": [
@@ -116,8 +116,8 @@ export const guide = [
   },
   {
     "title": "Four cities, four children",
-    "era": "The family correspondence",
-    "object": "chana",
+    "era": "The air ticket",
+    "object": "ticket",
     "date": "Brazil and New York · 1960s",
     "photo": "esther",
     "action": "Rebbetzin Esther Alpern",
@@ -129,7 +129,7 @@ export const guide = [
   },
   {
     "title": "Making time for each student",
-    "era": "The model on the credenza",
+    "era": "The model on the side table",
     "date": "Chanukah 5734 · 1973",
     "object": "building",
     "photo": "facade",
@@ -155,7 +155,7 @@ export const guide = [
   },
   {
     "title": "The guest returns",
-    "era": "The photograph above the cabinet",
+    "era": "The photograph above the table",
     "object": "rebbe",
     "date": "Brooklyn · About thirty years later",
     "photo": "rebbe",

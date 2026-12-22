@@ -20,7 +20,7 @@ const sources=new Set([articles[0],articles[2],report,articles[7],gala,renee,hon
 export function sourceButton(f,i){
  const r=records[f][i];
  if(r.book)return '<button class="btn small" data-edition="bk-bcnews" data-p="18">Read the issue</button>';
- if(!sources.has(r))return '<small class="source-note">Press note · '+r.pub+'</small>';
+ if(!sources.has(r))return '<small class="source-note">'+(r.pub?'Press note · '+r.pub:'City record · '+r.by)+'</small>';
  return '<button class="btn small primary" data-source="'+f+'-'+i+'">'+(f===2?'Read full thesis':f===1?'Read official record':r===articles[2]?'Read the interview':'Read full article')+' ↗</button>';
 }
 const viewer=document.createElement('dialog');

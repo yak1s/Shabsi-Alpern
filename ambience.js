@@ -36,6 +36,8 @@ export function sound(k){
  case 'frame':knock(0,418,.102);note(1730,.022,.017,.24);break;
  case 'paper':note(1400,.19,0,.13,2800,.029,1);note(2650,.16,.074,.14,690,.037,.9);break;
  case 'cup':note(1820,.053,0,.35);note(3160,.022,.02,.28);break;
+ case 'bell':
+  for(const t of [0,.31,.62])for(const [hz,v] of [[1240,.075],[2510,.05],[3320,.03],[5040,.014]])note(hz,v,t,.9);break;
  case 'bite':
   knock(0,530,.18);for(const t of [0,.026,.068,.143,.22]){knock(t,320,.083);note(2650,.32,t,.068,910,.003,1.1)}break;
  case 'coin':

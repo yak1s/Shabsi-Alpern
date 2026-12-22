@@ -40,4 +40,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             super().log_message(fmt, *args)
 
 
-http.server.ThreadingHTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 128  # the page asks for dozens of files at once
+
+
+Server(('127.0.0.1', PORT), Handler).serve_forever()

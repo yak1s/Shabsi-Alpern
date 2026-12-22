@@ -17,28 +17,24 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow = () => innerWidth <= 760;
 
 let pendingEntry=null,ready=false,flat=false;
-const reconstruction='The study is a reconstruction. The keepsakes inside the box are illustrations. The map uses Natural Earth boundaries. The Elite wrapper is based on a product photograph from Einstein Online. Family photographs document the wall of letters, console and corner beside the window. The desk and seating also draw on interview images and family descriptions. The front wall, file cabinet, bookshelves and drawer contents are illustrative. The medals are illustrations based on São Paulo Decree 29.727 (1989) and ALESP Ato da Mesa 11 (2019). The two covers and one title page in the reader come from the original files published by Beit Chabad do Brasil. Other bindings and magazine covers are reconstructions. The pushka uses the artwork provided for this visit.';
+const reconstruction='The study is a reconstruction. The keepsakes inside the box are illustrations. The map uses Natural Earth boundaries. The Elite wrapper is based on a product photograph from Einstein Online. Family photographs document the wall of letters, console and corner beside the window. The desk and seating also draw on interview images and family descriptions. The front wall, tables, bookshelves and drawer contents are illustrative. So are the key, school bell, air ticket, shoes, bottle, torn corner and East German letter: each was made to mark a story Rabbi Alpern has told, and none is the original. The medals are illustrations based on São Paulo Decree 29.727 (1989) and ALESP Ato da Mesa 11 (2019). The two covers and one title page in the reader come from the original files published by Beit Chabad do Brasil. Other bindings and magazine covers are reconstructions. The pushka uses the artwork provided for this visit.';
 const panel = $('#panel'), pbody = $('.panel-body', panel), book = $('#book'), tag = $('#tag'), loader = $('#loader'), read = $('#read');
 let study = null, entered = false, firstHome = true, chapter = -1, lastChapter = -1, bookTimer = 0;
 const bk = { id: 'albums', i: -1 };
 
-for(const [k,title,text] of [
-['bk-hag','Hagadá de Pêssach','In his father’s synagogue Rabbi Alpern found a Haggadah called Tzuf Amarim with an approbation by the Rebbe’s father. He later gave it to the Rebbe.'],
-['bk-kfar','Kfar Chabad','A Hebrew weekly published in Israel.'],
-['bk-chumash','Chumash','The Five Books of the Torah, divided into weekly readings.'],
-['bk-hayom','Hayom Yom','A daily calendar of Chassidic teachings. Beit Chabad has published Portuguese adaptations.'],
-['bk-tanya-pt','Tanya em português','The Tanya with a Portuguese translation and explanatory notes.'],
-['bk-igros','Igros Kodesh','Volumes of letters of the Lubavitcher Rebbe. Six of his letters hang on the study wall.'],
-['bk-torat','Torat Menachem','A collection of the Rebbe’s talks and Chassidic discourses.']
-]){C.shelfItems[k]={title,meta:'On the shelves',body:[text]};C.objects[k]=title}
-Object.assign(C.objects,{clock:'The clock · São Paulo time',dictionary:'Portuguese dictionary',glasses:'Reading glasses · A blessing from the Rebbe','sit-north' :'Sit in the armchair by the desk','sit-south':'Sit in the far armchair','sit-sofa':'Sit on the sofa',emblem:'Beit Chabad emblem',scroll:'The Torah scroll',basket:'A basket of fruit',today:'Today · Hoje',other:'Other · Outros',elite:'Elite milk chocolate'});
+for(const [k,title,meta,body] of [
+['bk-hag','A Haggadah from his father’s shul','Top shelf',['His father, Rabbi Menachem Mendel Alperin, was rabbi of Chevra Shas in Crown Heights for more than twenty years. In the shul’s box of worn-out books, young Shabsi found a Haggadah called *Tzuf Amarim*, with an approbation by the Rebbe’s father.','He later gave it to the Rebbe. The book on the shelf is a reconstruction.']],
+['bk-hayom','When one plows and sows','Top shelf · Hayom Yom',['His father once asked the Rebbe how to encourage a modern congregant. The Rebbe answered at once with a line from *Hayom Yom*, the calendar of short Chassidic teachings: “When one plows and sows, it grows.”','Rabbi Alpern explains it this way: to receive G-d’s blessings, one must make a vessel for them. Beit Chabad has published *Hayom Yom* in Portuguese adaptations.']]
+])C.shelfItems[k]={title,meta,body};
+Object.assign(C.objects,{clock:'The clock · São Paulo time',dictionary:'Portuguese dictionary',glasses:'Reading glasses · A blessing from the Rebbe','sit-north' :'Sit in the armchair by the desk','sit-sofa':'Sit on the sofa',emblem:'The windows · a farewell at 770',elite:'Elite milk chocolate'});
 const TITLES = {
-  barmitzvah: 'the Bar Mitzvah letter', chana: 'the letters from Rebbetzin Chana', dollars: 'the hundred dollars', stamps: 'the airmail stamps', 'files-l': 'the files', 'files-r': 'the files',
+  barmitzvah: 'the Bar Mitzvah letter', chana: 'the letters from Rebbetzin Chana', corner: 'the torn corner of a letter', dollars: 'the hundred dollars', cousin: 'the letter from East Germany', ticket: 'the air ticket',
+  gemara: 'the open Gemara', key: 'the key to the first house', bell: 'the school bell', shoes: 'the pointed shoes', honours: 'his honours',
   about: 'about Rabbi Alpern', albums: 'his story album', family: 'the family album', 'album-2': 'the Beit Chabad Central album',
   videos: 'the video library', wedding: 'the Sheva Brachos photograph', yael: 'the photograph of Mrs. Yael Alpern', rebbe: 'encounters with the Rebbe', 'rebbe-photos': 'the photographs with the Rebbe', timeline: 'the timeline', luach: 'the pocket luach',
   map: 'the route map', writings: 'his writings', archive: 'press and honours', letters: 'letters from Rio', blessings: 'the mashke and the cup',
   building: 'the model of Beit Chabad Central', tanyas: 'the 100 Tanyas', antarctica: 'Antarctica and Suriname', felicidade: 'Projeto Felicidade and Lev',
-  esther: 'the portrait of Rebbetzin Esther', together: 'the photograph by the door', award: 'the globe on the console', 'bush-signed': 'the photograph with President Bush', 'oval-office': 'the Oval Office photograph', 'card-40': 'the card for forty years',
+  esther: 'the portrait of Rebbetzin Esther', together: 'the photograph by the door', award: 'the globe on the console', 'bush-signed': 'the photographs with President Bush', 'card-40': 'the card for forty years',
   'wall-letter-1': 'the letter for the new Chabad House', 'wall-letter-6': 'the letter for the multiple inauguration', 'decree-2': 'the decree naming Rua Chabad',
 };
 
@@ -163,16 +159,19 @@ function rpFilter(k) {
 const LONG = Object.fromEntries(C.longStory);
 const MORE = {
   barmitzvah: [['Bedford and Dean']],
-  pocket: [['A birthday audience', /birthday|Gittin|Hayom|vessel/]],
+  gemara: [['A birthday audience', /birthday|awe|5715/]],
+  glasses: [['A birthday audience', /tonsils/]],
+  key: [['The first house', /Garrini|guarantor/]], bell: [['At the school gate']], ticket: [['Four cities in New England']],
+  corner: [['The corner of a letter']], cousin: [['A press in East Germany']], shoes: [['A guest for Yom Tov']],
   dollars: [['Thirty-three days on the road', /Adar|dollar|farbrengen|Rebbe was/]],
-  stamps: [['A school in Rio']], letters: [['A school in Rio']],
+  letters: [['A school in Rio']],
   wedding: [['A wedding in Crown Heights']],
   esther: [['A Majestosa Esther'], ['The Alpern family', /Esther|Kazen|sisters|four children/]],
   blessings: [['The first house', /Hodakov|mashke|bottles/]],
   building: [['The first house', /Garrini|mezuzah|number 60|Cahen|5737/], ['A 770 in São Paulo']],
-  tanyas: [['Eighty-three becomes one hundred'], ['Thirty-three days on the road'], ['A press in East Germany']],
+  tanyas: [['Eighty-three becomes one hundred'], ['Thirty-three days on the road']],
   antarctica: [['A call from Antarctica']],
-  'decree-1': [['How a street received its name']], 'decree-2': [['How a street received its name']], 'decree-3': [['How a street received its name']],
+  'decree-2': [['How a street received its name']],
   'wall-letter-1': [['A 770 in São Paulo', /Dedication|1979/]], 'wall-letter-6': [['The first house', /5737/], ['How a street received its name']],
   'rua-chabad': [['How a street received its name']],
 };
@@ -186,62 +185,43 @@ function photoHTML(key) {
   return `<p class="meta">On the wall</p><h2>${fmt(p.title || plain(p.en).replace(/\.$/, ''))}</h2>${fig(key)}<p><button type="button" class="btn small" data-photo="${esc(key)}">View full screen</button> <a class="look" href="#albums">Open the albums →</a></p>${moreHTML(key)}`;
 }
 
-// the Oval Office story, opened from either photograph
-function presidentHTML(photo) {
-  const s = C.stories.president, other = photo === 'bush-signed' ? ['oval-office', 'The delegation in the Oval Office'] : ['bush-signed', 'The signed photograph of the two of them'];
-  return `<p class="meta">${esc(s.meta)}</p><h2>${fmt(s.title)}</h2>${fig(photo)}<p><button class="btn small" data-edition="bk-bcnews" data-p="18">Read his account in BC News · p. 18 →</button></p>${s.body.map(p => `<p>${fmt(p)}</p>`).join('')}${moreHTML('president')}
-    <p class="src">Source · ${s.links.map(l => esc(l.label)).join(' · ')}</p><p><a class="look" href="#${other[0]}">${esc(other[1])} →</a></p>`;
+// the Oval Office story, with both photographs
+function presidentHTML() {
+  const s = C.stories.president;
+  return `<p class="meta">${esc(s.meta)}</p><h2>${fmt(s.title)}</h2>${fig('bush-signed')}<p><button class="btn small" data-edition="bk-bcnews" data-p="18">Read his account in BC News · p. 18 →</button></p>${s.body.map(p => `<p>${fmt(p)}</p>`).join('')}${fig('oval-office')}${moreHTML('president')}
+    <p class="src">Source · ${s.links.map(l => esc(l.label)).join(' · ')}</p>`;
 }
 // a framed letter or decree on the wall by the door
 function docHTML(id) {
   const d = C.docs[id];
   return `<p class="meta">${esc(d.meta)}</p><h2>${fmt(d.title)}</h2>${fig(d.photo)}${d.body.map(p => `<p>${fmt(p)}</p>`).join('')}
-    <p><button type="button" class="btn small" data-photo="${esc(d.photo)}">View full screen</button></p>${moreHTML(id)}
+    <p><button type="button" class="btn small" data-photo="${esc(d.photo)}">View full screen</button></p>${(d.also || []).map(p => fig(p)).join('')}${moreHTML(id)}
     <p class="src">Identified from photographs of the office wall. Where a line cannot be read, we say so instead of guessing.</p>${d.see ? `<p><a class="look" href="#${esc(d.see[0])}">${esc(d.see[1])} →</a></p>` : ''}`;
-}
-
-function filesHTML(id) {
-  return `<p class="meta">In the bottom drawer</p><h2>The files, ${id === 'files-l' ? 'A to L' : 'M to Z'}</h2><p>Choose a folder to follow one part of his work.</p><ul class="list">${C.files[id].map(([a, b, h]) => `<li><b>${esc(a)}</b><span><a href="#${esc(h)}">${esc(b)} →</a></span></li>`).join('')}</ul>`;
 }
 
 const OBJ = {
  collection:{render:()=>directory(study,OBJ,photoLabels())},
-  about: { render: R.about }, videos: { render: R.videos }, rebbe: { render: R.rebbe }, timeline: { render: R.timeline },
+  about: { render: R.about, view: 'photo-portrait' }, videos: { render: R.videos }, rebbe: { render: R.rebbe }, timeline: { render: R.timeline },
   map: { render: R.map, after: () => study?.setMapStops(C.stops.map(s => s.id)) }, writings: { render: R.writings }, archive: { render: R.archive },
-  wedding: { render: () => story('wedding') }, esther: { render: () => story('esther') }, award: { render: () => story('award') }, luach: { render: () => story('pocket') },
-  'bush-signed': { render: () => presidentHTML('bush-signed') }, 'oval-office': { render: () => presidentHTML('oval-office') }, 'card-40': { render: () => story('card40') }, letters: { render: () => story('letters') }, blessings: { render: () => story('blessings') },
+  wedding: { render: () => story('wedding'), view: 'esther' }, esther: { render: () => story('esther') }, award: { render: () => story('award') }, luach: { render: () => story('pocket') },
+  'bush-signed': { render: presidentHTML }, 'card-40': { render: () => story('card40') }, letters: { render: () => story('letters') }, blessings: { render: () => story('blessings') },
   building: { render: () => story('building') }, tanyas: { render: () => story('tanyas') }, antarctica: { render: () => story('antarctica') },
   felicidade: { render: () => story('felicidade') }, yael: { render: () => story('yael') }, together: { render: () => story('together') },
-  barmitzvah: { render: () => story('barmitzvah') }, chana: { render: () => story('chana') }, dollars: { render: () => story('dollars') }, stamps: { render: () => story('stamps') },
-  cabinet: { render: R.archive, view:'archive' }, 'rebbe-photos': { render: R.rebbePhotos, view: 'rebbe' }, 'files-l': { render: () => filesHTML('files-l') }, 'files-r': { render: () => filesHTML('files-r') },
+  barmitzvah: { render: () => story('barmitzvah') }, chana: { render: () => story('chana') }, dollars: { render: () => story('dollars') },
+  honours: { render: () => R.archive(1) }, 'rebbe-photos': { render: R.rebbePhotos, view: 'rebbe' },
   albums: { book: true }, family: { book: true }, 'album-2': { book: true },
 };
-for(const id of ['emblem','scroll','basket'])OBJ[id]={render:()=>`<p class="meta">Brooklyn · July 1961</p><h2>${farewell.title}</h2>${farewell.body.map(p=>'<p>'+fmt(p)+'</p>').join('')}<small>Rabbi Alpern’s account · JEM, The Missing Farewell</small>`};
-for(const id of ['today','other'])OBJ[id]={render:()=>`<p class="meta">At his desk</p><h2>${id==='today'?'To do today':'For later'}</h2><p>${id==='today'?'Rabbi Alpern kept a separate tray for the papers he wanted to deal with that day.':'Rabbi Alpern put the papers that could wait in a second tray. That kept the day’s work together.'}</p>`};
-Object.assign(C.objects,{memory:'Memórias do Coração',today:'To do today · Hoje',other:'For later · Outros',honours:'Honours',press:'Press and research',research:'Research',cabinet:'Project binders',elite:'Elite milk chocolate'});
+for(const id of ['gemara','key','bell','ticket','corner','cousin','shoes'])OBJ[id]={render:()=>story(id)};
+OBJ.emblem={render:()=>`<p class="meta">Brooklyn · July 1961</p><h2>${farewell.title}</h2>${farewell.body.map(p=>'<p>'+fmt(p)+'</p>').join('')}<small>Rabbi Alpern’s account · JEM, The Missing Farewell</small>`};
+OBJ.today={render:()=>`<p class="meta">At his desk</p><h2>Today, and later</h2><p>Rabbi Alpern kept a separate tray for the papers he wanted to deal with that day. The ones that could wait went into a second tray beside it. That kept the day’s work together.</p>`};
+Object.assign(C.objects,{memory:'Memórias do Coração',today:'Letter trays · today, and later',elite:'Elite milk chocolate'});
+// Links to objects that have been folded into another one still work.
+const ALIAS={stamps:'letters',postcards:'letters',other:'today',scroll:'emblem',basket:'emblem','oval-office':'bush-signed','wall-letter-4':'wall-letter-2','wall-letter-5':'wall-letter-2','decree-1':'decree-2','decree-3':'decree-2',
+ press:'archive',research:'archive',cabinet:'archive',anniversary:'card-40',distribution:'tanyas',copies:'tanyas',reserve:'blessings',shabbat:'luach',candles:'luach',bulletins:'bk-bcnews',prayers:'bk-bencaos','files-l':'collection','files-r':'collection',
+ 'bk-memorias':'memory','bk-felicidade':'felicidade','bk-tanya5744':'dollars','bk-corr':'letters','bk-licoes':'bk-tanya','bk-tanya-pt':'bk-tanya'};
+for(const k of ['siddur','shas','sichos','rambam','magazines','kfar','chumash','igros','torat'])ALIAS['bk-'+k]='writings';
 OBJ.memory={render:()=>`<p class="meta">Projeto Lev · 2013</p><h2>Memórias do Coração</h2><p>When Projeto Lev volunteers visited elderly members of the community, they heard stories that might otherwise have stayed within a family. A selection appeared in this book for Beit Chabad’s fortieth anniversary.</p><button class="btn small" data-view="pub:7">Read about the book</button>`};
-OBJ.press={render:()=>R.archive(0)};
-OBJ.honours={render:()=>R.archive(1)};
-OBJ.research={view:'press',render:()=>R.archive(2)};
-OBJ.cabinet={render:()=>`<p class="meta">Project binders</p><h2>People and places</h2><div class="shelf-pick"><a href="#photo-congresso">Brazil’s shluchim</a><a href="#photo-suriname">Bar Mitzvah in Suriname</a><a href="#felicidade">Projeto Felicidade</a></div>`};
-for(const [key,title,storyKey] of [['postcards','Airmail','stamps'],['anniversary','The fortieth anniversary','card40'],['distribution','Tanyas to give away','tanyas'],['copies','Tanyas in Brazil','tanyas'],['reserve','A l’chaim','blessings']]){
-  C.objects[key]=title;OBJ[key]={render:()=>story(storyKey)};
-}
-for(const k of ['shabbat','candles']){
-  C.objects[k]='Shabbat candles';
-  OBJ[k]={render:()=>`<p class="meta">Before Shabbat</p><h2>Lighting time</h2><p>Shabbat begins at a different time each week. A pocket <em>luach</em> gives the local times for lighting candles throughout the year.</p><a href="#luach" class="look">Open the luach →</a>`};
-}
-C.objects.bulletins='BC News';OBJ.bulletins={render:()=>`<h2>BC News</h2>${editionsHTML('bk-bcnews')}`};
-C.objects.prayers='Prayer books';OBJ.prayers={render:()=>`<h2>Prayer and blessings</h2>${editionsHTML('bk-bencaos')}`};
 for (const id in C.docs) OBJ[id] = { render: () => docHTML(id) };
-for(const [n,[title,render]] of [
- ['Correspondence · 1961–79',()=>story('letters')],
- ['The Tanya project · 1984',()=>story('dollars')],
- ['The White House · 2002',()=>presidentHTML('oval-office')],
- ['Press clippings',()=>R.archive(0)],
- ['Felicidade and Lev',()=>story('felicidade')],
- ['The conference of shluchim',()=>photoHTML('congresso')]
-].entries()){C.objects['file'+n]=title;OBJ['file'+n]={render}}
 let wearing=false;
 function wear(on){
  if(wearing!==on)sound('glasses');
@@ -286,21 +266,9 @@ function shop(pt){
  if(out)out.innerHTML=msg;
  const bg=$('.market-bag',panel);if(bg)bg.textContent=bagText();
 }
-for(const [id,title,body] of [
- ['siddur','Siddur Tehillat Hashem','The Chabad prayer book. Its order of prayer follows the text established by Rabbi Shneur Zalman of Liadi.'],
- ['sichos','Likkutei Sichos','The Rebbe’s edited talks on the weekly Torah portion and the Jewish festivals.'],
- ['rambam','Mishneh Torah','The Rambam’s code of Jewish law. In 1984 the Rebbe launched a cycle of daily study of this work.'],
- ['magazines','Beis Moshiach','An English-language weekly from Crown Heights, with interviews and reports from Jewish communities abroad.'],
- ['tanya','Tanya · Hebrew','Rabbi Shneur Zalman’s foundational work of Chabad Chassidus. A volume from each of a hundred Brazilian towns went into the case across the room.']
-]){
- const k='bk-'+id;Object.assign(C.shelfItems[k],{title,body:[body],sub:''});C.objects[k]=title;
-}
 const rows=[
- ['Top shelf','tanya tanya-pt siddur chumash hayom'],
- ['Fourth shelf','chabadnews corr tanya5744 felicidade trajetoria hag'],
- ['Middle shelf','memorias licoes minhaprece principio bencaos bcnews magazines kfar derher'],
- ['Second shelf','sichos igros rambam torat'],
- ['Bottom shelf','shas']
+ ['Top shelf','hag tanya hayom trajetoria derher'],
+ ['Third shelf','chabadnews bcnews bencaos principio minhaprece']
 ].map(([name,list])=>[name,list.split(' ').map(k=>'bk-'+k)]);
 const books=rows.flatMap(r=>r[1]);
 const colors=['#20364e','#73372b','#365548','#694834','#402c3f'];
@@ -493,6 +461,7 @@ function showObject(id) {
   if(id.startsWith('bk-')||id==='dictionary')sound('page');
   if(id==='antarctica')sound('phone');
   if(id==='felicidade')sound('box');
+  if(id==='bell')sound('bell');
   chapter = -1; firstHome = false;
   study?.setScreen(null);
   study?.setMapStops(null);
@@ -504,8 +473,8 @@ function showObject(id) {
     study.arrived(()=>setTimeout(()=>{if(location.hash==='#'+id)openBook(id)},160));
     return;
   }
-  if(!/^(bk-|glasses|felicidade|antarctica|collection|dictionary)/.test(id)){
-    sound(/^(photo-|yael|together|esther|wedding|rebbe|award|bush-|oval-|decree-|wall-)/.test(id)?'frame':/^(blessings|reserve|honours|basket|scroll|emblem)/.test(id)?'cup':id==='videos'?'click':'paper')
+  if(!/^(bk-|glasses|felicidade|antarctica|collection|dictionary|bell)/.test(id)){
+    sound(/^(photo-|yael|together|esther|wedding|rebbe|award|bush-|oval-|decree-|wall-)/.test(id)?'frame':/^(blessings|key|honours|emblem)/.test(id)?'cup':id==='videos'?'click':'paper')
   }
   const [side, frac] = frame();
   study?.focus(OBJ[id].view || id,side,frac,local?'local':'visit');
@@ -550,7 +519,8 @@ function setNav(h) {
 
 function route() {
   document.querySelector("dialog[open]")?.close();
-  const h = decodeURIComponent(location.hash.slice(1));
+  const raw = decodeURIComponent(location.hash.slice(1)), h = ALIAS[raw] || raw;
+  if (h !== raw) history.replaceState(null, '', '#' + h);
   // leaving the glasses' page puts the glasses back down
   if(wearing&&h!=='glasses')wear(false);
   closePlaces();
@@ -653,7 +623,7 @@ function failLoad(msg) {
  flat=true;$('#flat').hidden=false;$('#scene').hidden=true;
  $('.hint').innerHTML='Photograph view · Choose a marker or use the collection menu';
  const make=(x,y,key,title)=>`<a class="spot" style="left:${x}%;top:${y}%" aria-label="${title}" href="#${key}">+</a>`;
- $('#flat').innerHTML=make(31,38,'wall-letter-1','A letter from the Rebbe')+make(54,36,'scroll','Windows')+make(22,59,'writings','Bookcase')+make(74,56,'videos','Films')+make(52,70,'collection','Object directory');
+ $('#flat').innerHTML=make(31,38,'wall-letter-1','A letter from the Rebbe')+make(54,36,'emblem','Windows')+make(22,59,'writings','Bookcase')+make(74,56,'videos','Films')+make(52,70,'collection','Object directory');
  nav3d.innerHTML='<div class="n-places">'+Object.entries({'collection':'Objects','map':'Map','rebbe-photos':'With the Rebbe','family':'Family','sources':'Sources'}).map(([k,t])=>`<a class="btn small" href="#${k}">${t}</a>`).join('')+'</div>';
  $('.load-bar').hidden=true;$('.load-label').textContent='3D unavailable on this device · Open the illustrated visit';
  finishBoot();
@@ -867,7 +837,7 @@ async function boot() {
         }
       },
       onProgress: (f, l) => setLoad(0.12 + f * 0.86, l + '…'),
-      photos: C.photos, labels: { ...C.objects, ...photoLabels() }, loop: C.screenLoop, stops: C.stops, reduced, files: C.files,
+      photos: C.photos, labels: { ...C.objects, ...photoLabels() }, loop: C.screenLoop, stops: C.stops, reduced,
       canMove: () => entered && !document.querySelector("dialog[open]") && !document.body.classList.contains('reading') && book.hidden && viewer.hidden && lightbox.hidden,
       arrowsFree: () => chapter < 0 && book.hidden && lightbox.hidden,
     });
@@ -890,7 +860,7 @@ async function boot() {
 }
 
 // ---------- moving around: places and the way back ----------
-const PLACE_NAMES = { overview: 'Overview', desk:'Desk',chair:'His chair',letters:'Letters',windows:'Windows',sofa:'Sofa',shelves:'Bookcase',front:'Front wall',gallery:'Models',corner:'Corner',door:'Door',wide:'Whole room' };
+const PLACE_NAMES = { overview: 'Overview', desk:'Desk',chair:'His chair',letters:'Letters',windows:'Windows',sofa:'Sofa',shelves:'Bookcase',front:'Front wall',gallery:'Side table',corner:'Corner',door:'Door',wide:'Whole room' };
 const nav3d = document.createElement('nav');
 nav3d.className = 'nav3d'; nav3d.setAttribute('aria-label', 'Move around the study'); nav3d.hidden = true;
 nav3d.innerHTML = `<button type="button" class="n-back" disabled aria-label="Back">← Back</button><div class="n-places">${Object.entries(PLACE_NAMES).map(([k, t]) => `<button type="button" data-place="${k}">${esc(t)}</button>`).join('')}</div><button class="where" aria-label="All places" aria-expanded="false"><svg><use href="#compass"/></svg><span>Places</span></button>`;
@@ -899,7 +869,7 @@ const finder=document.createElement('section');
 finder.className='finder';finder.hidden=true;
 finder.innerHTML='<div class="finder-head"><strong>Explore the study</strong><button aria-label="Close places">×</button></div>'+
   '<div class="places-grid">'+Object.entries(PLACE_NAMES).map(([k,t])=>'<a href="#place-'+k+'">'+esc(t)+'</a>').join('')+'<a href="#collection">Objects</a></div>'+
-  '<div class="sit-row"><a href="#place-sit-north">Near armchair</a><a href="#place-sit-sofa">Sit on sofa</a><a href="#place-sit-south">Far armchair</a></div>';
+  '<div class="sit-row"><a href="#place-sit-north">Armchair</a><a href="#place-sit-sofa">Sit on sofa</a></div>';
 document.body.append(finder);
 function closePlaces(){finder.hidden=true;$('.where',nav3d)?.setAttribute('aria-expanded','false')}
 finder.addEventListener('click',e=>{if(e.target.closest('a,button'))closePlaces()});
@@ -908,14 +878,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!finder.hidden){closePlaces(
 
 function updNav(st) {
  const list={
-  'con-c1':['press','honours','research'],'con-c2':['distribution'],'con-c3':['blessings','candles'],
-  'con-d1':['postcards'],'con-d2':['luach'],'con-d3':['anniversary'],
-  'bcr-1':['bulletins'],'bcr-2':['prayers'],'crd-1':['reserve'],'crd-2':['shabbat'],'crd-3':['copies'],
-  'drawer-r2':['chana','elite'],'drawer-l2':['letters','stamps'],'drawer-l1':['barmitzvah'],'drawer-r1':['dollars'],
-  'drawer-l3':['files-l'],'drawer-r3':['files-r']
- }[st.drawer]||(/^cab-/.test(st.drawer)?['file'+(Number(st.drawer.slice(4))-1)]:[]);
+  'drawer-l1':['barmitzvah','dictionary'],'drawer-l2':['letters','ticket'],'drawer-l3':['bell'],'drawer-r1':['dollars','cousin'],'drawer-r2':['chana','corner','elite']
+ }[st.drawer]||[];
  const link=$('.inside');link.hidden=!list.length;
- const titles={letters:'Airmail',stamps:'Stamps',press:'Press',chana:'Letters',blessings:'Bottle & cup',candles:'Candles'};
+ const titles={barmitzvah:'Bar Mitzvah letter',dictionary:'Dictionary',letters:'Airmail',ticket:'Air ticket',bell:'School bell',dollars:'The dollars',cousin:'East Germany',chana:'Letters',corner:'Torn corner'};
  link.innerHTML=list.map(k=>k==='elite'?'<button data-sweet>Elite chocolate</button>':`<a href="#${k}">${esc(titles[k]||C.objects[k])}</a>`).join('');
  if(list.includes('elite'))$('[data-sweet]',link).onclick=()=>study.operate('elite');
   nav3d.hidden = !entered;
